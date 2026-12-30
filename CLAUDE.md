@@ -5,8 +5,9 @@ Notes for a coding agent working on this site. Human overview: `README.md`.
 ## Stack
 
 - Vite, React 19, TypeScript, Tailwind CSS 4
-- Recharts for the opponents chart
-- Fonts: Barlow Condensed and Outfit, via `@fontsource`
+- Recharts for the two line charts, loaded on demand
+- GSAP with `@gsap/react` for motion. Import `gsap` and `useGSAP` from `src/lib/motion.ts`, and check `motionOk()` before animating
+- Fonts: Sofia Sans and Sofia Sans Extra Condensed, via `@fontsource-variable`. Both cover Cyrillic; any replacement must too
 - Static site. `npm run build` writes `dist/`. There is no app server and no database.
 
 ## Run locally
@@ -32,8 +33,13 @@ src/App.tsx                Hash routing, language toggle, data load, tab chrome
 src/i18n.ts                EN and RU UI strings
 src/types.ts               Types for the loaded JSON
 src/index.css              Tailwind entry and a few shared classes
-src/tabs/                  One file per tab, plus MatchPage
-src/components/            Cards, sheets, shared UI, data-as-of line
+src/tabs/                  One file per tab or Club section, plus MatchPage
+src/components/FutCard.tsx The FC-style card: one SVG for every size
+src/components/CardArt.tsx Colours and artwork for each card kind
+src/components/CardViews.tsx Card strip, avatar chip, tilting card, full-screen viewer
+src/components/Tabs.tsx    Sliding tabs, segmented control, swipeable pager
+src/components/            Player sheet, rows, shared UI, data-as-of line
+src/lib/cards.ts           Which card a performance earns
 src/lib/load.ts            Runtime data fetch and fallback
 src/lib/format.ts          Scores, dates, Prague timestamps
 src/lib/club.ts            Ballon race, weekly power, biggest win/defeat
@@ -57,15 +63,24 @@ Routing is hash-based. Reloading a hash URL works on the static host.
 | `#/squad/<gamertag>` | Squad, with that player's sheet open |
 | `#/matches` | Match list |
 | `#/matches/<matchId>` | Match detail page |
-| `#/rage` | Rage-quits |
-| `#/opponents` | Opponents |
-| `#/awards` | Awards and records |
+| `#/cards` | Card album and the rules for earning them |
+| `#/awards` | Club: awards and records |
+| `#/opponents` | Club: opponents |
+| `#/rage` | Club: rage-quits |
+
+Any of these can carry `?card=<matchId>~<gamertag>`, which opens that earned card over the page.
 
 `src/App.tsx` reads the hash on load and on `hashchange`. An unknown hash falls back to Home.
 
-The six tabs are Home, Squad, Matches, Rage-quits, Opponents, and Awards. Desktop uses the header nav. Mobile uses the bottom nav. Tapping a match goes to `#/matches/<matchId>`. That match page is a full view, not a sheet. A player sheet stays on the squad route.
+The five tabs are Home, Matches, Cards, Squad, and Club. Club holds Awards, Opponents, and Rage-quits as sections, each with its own hash. Desktop uses the header nav. Mobile uses the floating bottom nav. Tapping a match goes to `#/matches/<matchId>`. That match page is a full view, not a sheet. A player sheet stays on the squad route.
 
 English is the default. The EN/RU control writes `zestion-lang` in `localStorage`. `ru` selects Russian; anything else stays English.
+
+## Special cards
+
+`src/lib/cards.ts` derives cards in the browser from `matches[].events` and `matches[].players`. Nothing is stored and the data files do not change. A player gets at most one card per match, for the strongest rule met, in the order of `EARNED_KINDS`. `redmist`, `runaway`, and `ghost` are shame cards. A good card is worn on the profile while its match is among that player's last 3; a shame card only while it is their latest match. Without either, the player wears a base card: Ballon d'Rat for the winner, then gold, silver, or bronze by OVR rank.
+
+The rules are described to visitors in `cards.kinds` in `src/i18n.ts`. Change both together.
 
 ## Data contract
 
@@ -115,7 +130,7 @@ Do not hardcode scores, ratings, award winners, or match counts in the UI. Lore 
 
 ### Match routes and deep links
 
-A match URL is `#/matches/<matchId>`, where `matchId` is `report.json` `matches[].matchId`. Opening or reloading that URL must show the same match. The current page shows, from top to bottom:
+A match URL is `#/matches/<matchId>`, where `matchId` is `report.json` `matches[].matchId`. Opening or reloading that URL must show the same match. The current page shows the score block on top, then Summary (cards earned and events), Players, and Rat's report as tabs. Together they cover:
 
 - score, opponent, `played_at`, and status: completed, DNF we quit, or DNF they quit
 - event badges from `matches[].events`

@@ -1,94 +1,75 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-sans: "Outfit", system-ui, sans-serif;
-  --color-navy: #070b14;
-  --color-panel: #10182a;
-  --color-cyan: #3ee0ff;
-  --color-gold: #e8c36a;
-  --color-win: #3dd68c;
-  --color-loss: #ff5d6c;
-  --color-draw: #9aa6b8;
-  --color-ink: #eef3fb;
-  --color-mute: #9aabc2;
+  --font-display: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
+  --color-page: #000;
+  --color-panel: #171b1f;
+  --color-raised: #242a30;
+  --color-line: #2a3037;
+  --color-gold: #f2b90f;
+  --color-win: #35c46a;
+  --color-loss: #f4523f;
+  --color-draw: #9aa4af;
+  --color-ink: #f5f7f9;
+  --color-mute: #98a2ad;
 }
-
-* { box-sizing: border-box; }
 
 html, body, #root {
   min-height: 100%;
   margin: 0;
-  background: #070b14;
-  color: #eef3fb;
+  background: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
-body {
-  background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(62, 224, 255, 0.12), transparent 55%),
-    radial-gradient(900px 420px at 100% 0%, rgba(232, 195, 106, 0.1), transparent 50%),
-    #070b14;
-}
+html { color-scheme: dark; }
 
 button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
-.font-display { font-family: var(--font-display); }
+.font-display { font-family: var(--font-display); font-weight: 800; }
 
-.glass {
-  background: linear-gradient(180deg, rgba(22, 32, 54, 0.88), rgba(12, 18, 32, 0.78));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+.press { transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.press:active { transform: scale(0.965); }
+
+/* Cards */
+.fut-card { font-family: var(--font-display); font-weight: 800; overflow: visible; }
+.fut-sheen { transform: translateX(calc(var(--sheen, -0.4) * 340px)) skewX(-18deg); }
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgb(0 0 0 / 0.9);
+  color: inherit;
+  outline: none;
 }
+.viewer::backdrop { background: transparent; }
 
-.glow-cyan { box-shadow: 0 0 24px rgba(62, 224, 255, 0.18); }
-.glow-gold { box-shadow: 0 0 28px rgba(232, 195, 106, 0.22); }
+/* Rows that share one panel */
+.rows > * + * { border-top: 1px solid var(--color-line); }
 
-.tab-enter {
-  animation: rise 280ms ease;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-.card-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 48%, transparent 62%);
-  pointer-events: none;
-}
+.skeleton { background: var(--color-panel); animation: breathe 1.4s ease-in-out infinite alternate; }
+@keyframes breathe { to { background: var(--color-raised); } }
 
 .rat-report p + p,
-.rat-report ul {
-  margin-top: 0.75rem;
-}
-.rat-report strong {
-  color: #eef3fb;
-  font-weight: 600;
-}
-.rat-report code {
-  font-size: 0.85em;
-  color: #3ee0ff;
-}
+.rat-report ul { margin-top: 0.75rem; }
+.rat-report strong { font-weight: 700; }
+.rat-report code { font-size: 0.9em; color: var(--color-gold); }
 
-.safe-bottom {
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-}
+.recharts-cartesian-axis-tick text { fill: var(--color-mute) !important; font-size: 12px; }
 
-@media (min-width: 768px) {
-  .safe-bottom { padding-bottom: 2rem; }
-}
-
-.recharts-cartesian-axis-tick text,
-.recharts-legend-item-text {
-  fill: #9aabc2 !important;
-  font-size: 11px;
+@media (prefers-reduced-motion: reduce) {
+  .press, .press:active { transition: none; transform: none; }
+  .skeleton { animation: none; }
 }

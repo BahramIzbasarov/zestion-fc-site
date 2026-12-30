@@ -149,8 +149,9 @@ export interface OpponentMatch {
   score: string
   actual_score: string | null
   our_skill_rating: number
-  opponent_skill_rating: number
-  rating_gap: number
+  /** Null until the rating snapshot for a fresh match arrives. */
+  opponent_skill_rating: number | null
+  rating_gap: number | null
   band: 'stronger' | 'similar' | 'weaker'
   approximate: boolean
 }

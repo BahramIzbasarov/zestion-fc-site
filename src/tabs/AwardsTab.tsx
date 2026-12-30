@@ -1,10 +1,13 @@
-import { EmptyState, Headline, Kicker, Panel } from '../components/ui'
-import type { Dict } from '../i18n'
+import { TiltCard, type CardContext } from '../components/CardViews'
+import { baseFace } from '../components/FutCard'
+import { Ranking } from '../components/Ranking'
+import { EmptyState, Panel } from '../components/ui'
 import { loc } from '../i18n'
-import { ballonRace, biggestDefeat, biggestWin, movementLabel, recordScore, weeklyPower } from '../lib/club'
+import { ballonRace, movementLabel, weeklyPower } from '../lib/club'
 import { formatDate } from '../lib/format'
 import { ballonWinnerName, ballonWinnerTag } from '../lib/load'
-import type { ClubData, Lang, RecordItem } from '../types'
+import type { Lang, RecordItem } from '../types'
+import { RecordPair } from './HomeTab'
 
 const RECORD_LABELS: Record<string, { en: string; ru: string }> = {
   biggest_win: { en: 'Biggest win', ru: 'Самая крупная победа' },
@@ -22,141 +25,87 @@ const RECORD_LABELS: Record<string, { en: string; ru: string }> = {
 }
 
 function recordDetail(item: RecordItem, lang: Lang): string {
-  const bits = [item.name ? loc(item.name, lang) : null, item.opponent, item.score, item.date].filter(Boolean)
-  return bits.join(' · ')
+  const bits = [item.name ? loc(item.name, lang) : null, item.opponent, item.score, item.date ? formatDate(item.date, lang) : null].filter(Boolean)
+  return bits.join(', ')
 }
 
-export function AwardsTab({ data, lang, dict }: { data: ClubData; lang: Lang; dict: Dict }) {
+export function AwardsTab({ ctx, onOpenPlayer }: { ctx: CardContext; onOpenPlayer: (tag: string) => void }) {
+  const { data, lang, dict } = ctx
   const awards = data.report.narrative.awards
   const ballon = awards.ballon_drat
   const ballonName = ballonWinnerName(data)
-  const ballonTag = ballonWinnerTag(data)
-  const ballonPlayer = data.report.players_all.find((p) => p.gamertag === ballonTag)
-  const ballonDetail = data.awards?.ballonDRat?.detail ?? ballon?.holders[0]?.detail
+  const winner = data.report.players_all.find((player) => player.gamertag === ballonWinnerTag(data))
   const rage = awards.rage_quitter
   const others = Object.entries(awards).filter(([key]) => key !== 'ballon_drat' && key !== 'rage_quitter')
   const power = weeklyPower(data)
-  const race = ballonRace(data)
-  const winRecord = biggestWin(data.report)
-  const defeatRecord = biggestDefeat(data.report)
-  const records = data.report.narrative.records
 
   return (
-    <div className="tab-enter space-y-4">
-      <Headline value={ballonPlayer ? loc(ballonPlayer.name, lang) : (ballonName ?? '—')} label={dict.awards.ballon} />
+    <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+      <div className="space-y-3">
+        {ballonName ? (
+          <section className="rounded-2xl bg-panel bg-[radial-gradient(120%_70%_at_50%_0%,#f2b90f40,transparent)] p-4 text-center">
+            {winner ? <TiltCard face={baseFace(winner, 'ballon', lang, dict)} className="mx-auto w-52" /> : null}
+            <h2 className="mt-3 text-sm text-mute">{ballon?.title ? loc(ballon.title, lang) : dict.awards.ballon}</h2>
+            <p className="text-2xl font-bold">{winner ? loc(winner.name, lang) : ballonName}</p>
+            <p className="mt-1 text-sm text-mute">{data.awards?.ballonDRat?.detail ?? ballon?.holders[0]?.detail}</p>
+          </section>
+        ) : (
+          <EmptyState>{dict.awards.empty}</EmptyState>
+        )}
 
-      {ballonName ? (
-        <Panel className="glow-gold border-gold/30">
-          <Kicker>{ballon?.title ? loc(ballon.title, lang) : dict.awards.ballon}</Kicker>
-          <div className="mt-1 font-display text-4xl uppercase text-gold">
-            {ballonPlayer ? loc(ballonPlayer.name, lang) : ballonName}
-          </div>
-          <p className="mt-1 text-sm text-mute">{ballonDetail}</p>
-          <p className="mt-2 text-xs text-mute">
+        <Panel title={dict.home.ballonRace}>
+          <Ranking ctx={ctx} onOpenPlayer={onOpenPlayer} rows={ballonRace(data).map((row) => ({ ...row, value: row.score.toFixed(2) }))} />
+          <p className="mt-5 text-xs leading-relaxed text-mute">
             {dict.awards.formula}: {ballon?.formula}
           </p>
         </Panel>
-      ) : (
-        <EmptyState>{dict.awards.empty}</EmptyState>
-      )}
 
-      {race.length ? (
-        <Panel>
-          <Kicker>
-            {dict.awards.ballon} · {dict.awards.race}
-          </Kicker>
-          <ol className="mt-3 space-y-2">
-            {race.map((row, index) => (
-              <li key={row.gamertag} className="flex items-center justify-between gap-3">
-                <span>
-                  <span className="font-display text-xl text-gold">{index + 1}</span> {loc(row.name, lang)}
-                </span>
-                <span className="font-display text-xl">{row.score.toFixed(2)}</span>
+        <Panel title={dict.awards.power} aside={`${dict.awards.week} ${power.week}`}>
+          <Ranking
+            ctx={ctx}
+            onOpenPlayer={onOpenPlayer}
+            rows={power.table.map((row) => ({ ...row, value: row.score.toFixed(2), note: movementLabel(row.movement) }))}
+          />
+          <p className="mt-5 text-xs leading-relaxed text-mute">{data.report.narrative.power_rankings.formula}</p>
+        </Panel>
+      </div>
+
+      <div className="space-y-3">
+        <section className="rows rounded-2xl bg-panel">
+          {rage?.holders[0] ? (
+            <div className="px-4 py-3">
+              <h2 className="text-sm text-mute">{dict.awards.rage}</h2>
+              <p className="text-lg font-semibold text-loss">{loc(rage.holders[0].name, lang)}</p>
+              <p className="text-sm text-mute">{rage.holders[0].detail}</p>
+            </div>
+          ) : null}
+          {others.map(([key, award]) => (
+            <div key={key} className="px-4 py-3">
+              <h2 className="text-sm text-mute">{loc(award.title, lang)}</h2>
+              <p className="text-lg font-semibold">{award.holders[0] ? loc(award.holders[0].name, lang) : '–'}</p>
+              <p className="text-sm text-mute">{award.holders[0]?.detail}</p>
+            </div>
+          ))}
+        </section>
+
+        <RecordPair ctx={ctx} />
+
+        <Panel title={dict.awards.records}>
+          <ul className="rows -mx-4 -mb-2">
+            {Object.entries(data.report.narrative.records ?? {}).map(([key, item]) => (
+              <li key={key} className="flex items-center justify-between gap-3 px-4 py-3">
+                <div className="min-w-0">
+                  <div className="text-[15px] font-semibold">{RECORD_LABELS[key]?.[lang] ?? key}</div>
+                  <div className="text-sm text-mute">{recordDetail(item, lang)}</div>
+                </div>
+                <div className="font-display text-3xl tabular-nums">{item.value}</div>
               </li>
             ))}
-          </ol>
+          </ul>
         </Panel>
-      ) : null}
 
-      {winRecord || defeatRecord ? (
-        <div className="grid grid-cols-2 gap-3">
-          {winRecord ? (
-            <Panel>
-              <Kicker>{dict.awards.biggestWin}</Kicker>
-              <div className="font-display text-4xl text-win">{recordScore(winRecord)}</div>
-              <p className="mt-1 text-sm text-mute">
-                {winRecord.opponent}
-                {winRecord.date ? ` · ${formatDate(winRecord.date, lang)}` : ''}
-              </p>
-            </Panel>
-          ) : null}
-          {defeatRecord ? (
-            <Panel>
-              <Kicker>{dict.awards.biggestDefeat}</Kicker>
-              <div className="font-display text-4xl text-loss">{recordScore(defeatRecord)}</div>
-              <p className="mt-1 text-sm text-mute">
-                {defeatRecord.opponent}
-                {defeatRecord.date ? ` · ${formatDate(defeatRecord.date, lang)}` : ''}
-              </p>
-            </Panel>
-          ) : null}
-        </div>
-      ) : null}
-
-      {rage?.holders[0] ? (
-        <Panel className="border-loss/30">
-          <Kicker>{dict.awards.rage}</Kicker>
-          <div className="mt-1 font-display text-4xl uppercase text-loss">{loc(rage.holders[0].name, lang)}</div>
-          <p className="mt-1 text-sm text-mute">{rage.holders[0].detail}</p>
-        </Panel>
-      ) : null}
-
-      <div className="grid gap-2 sm:grid-cols-2">
-        {others.map(([key, award]) => (
-          <Panel key={key}>
-            <Kicker>{loc(award.title, lang)}</Kicker>
-            <div className="mt-1 font-display text-2xl uppercase">{award.holders[0] ? loc(award.holders[0].name, lang) : '—'}</div>
-            <p className="text-sm text-mute">{award.holders[0]?.detail}</p>
-          </Panel>
-        ))}
+        <img src="/lore/zestion-sun-sm.webp" alt="The Zestion Sun" loading="lazy" className="w-full rounded-2xl" />
       </div>
-
-      <div>
-        <Kicker>{dict.awards.records}</Kicker>
-        <div className="mt-2 grid gap-2">
-          {Object.entries(records ?? {}).map(([key, item]) => (
-            <Panel key={key} className="flex items-center justify-between gap-3 py-3">
-              <div>
-                <div className="text-sm text-mute">{RECORD_LABELS[key]?.[lang] ?? key}</div>
-                <div className="text-xs text-mute">{recordDetail(item, lang)}</div>
-              </div>
-              <div className="font-display text-3xl text-cyan">{item.value}</div>
-            </Panel>
-          ))}
-        </div>
-      </div>
-
-      <Panel>
-        <Kicker>
-          {dict.awards.power} · {dict.awards.week} {power.week}
-        </Kicker>
-        <ol className="mt-3 space-y-2">
-          {power.table.map((row) => (
-            <li key={row.gamertag} className="flex items-center justify-between gap-3">
-              <span>
-                <span className="font-display text-xl text-gold">{row.rank}</span> {loc(row.name, lang)}
-              </span>
-              <span className="text-right">
-                <span className="font-display text-xl">{row.score.toFixed(2)}</span>
-                {row.movement != null ? <span className="ml-2 text-xs text-mute">{movementLabel(row.movement)}</span> : null}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 text-xs text-mute">{data.report.narrative.power_rankings.formula}</p>
-      </Panel>
-
-      <img src="/lore/zestion-sun-sm.webp" alt="The Zestion Sun" className="w-full rounded-2xl" />
     </div>
   )
 }

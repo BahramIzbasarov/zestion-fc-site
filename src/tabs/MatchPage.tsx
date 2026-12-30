@@ -1,149 +1,191 @@
-import { Kicker, Panel, ResultChip } from '../components/ui'
-import type { Dict } from '../i18n'
-import { loc } from '../i18n'
-import { formatPragueStamp, num, scoreText } from '../lib/format'
+import { useEffect, useRef, useState } from 'react'
+import { SKINS } from '../components/CardArt'
+import { CardStrip, PlayerChip, type CardContext } from '../components/CardViews'
+import { EventIcon } from '../components/icons'
+import { Scoreboard } from '../components/Scoreboard'
+import { Pager, UnderlineTabs } from '../components/Tabs'
+import { EmptyState, Panel, Rating } from '../components/ui'
+import { shortName } from '../lib/lore'
+import { formatPragueStamp } from '../lib/format'
 import { renderMarkdown } from '../lib/markdown'
-import type { ClubData, Lang, Match, MatchResult } from '../types'
+import type { Match, Reaction } from '../types'
 
-function statusLabel(result: MatchResult, dict: Dict): string {
-  if (result === 'dnf_loss') return dict.matches.statusWeQuit
-  if (result === 'dnf_win') return dict.matches.statusTheyQuit
-  return dict.matches.statusCompleted
-}
-
-function displayScore(match: Match): string {
-  return scoreText(match.actual_score ?? match.ea_score)
-}
+type Section = 'summary' | 'players' | 'report'
 
 export function MatchPage({
-  data,
+  ctx,
   matchId,
-  lang,
-  dict,
-  onBack,
+  onScoreHidden,
+  onOpenPlayer,
 }: {
-  data: ClubData
+  ctx: CardContext
   matchId: string
-  lang: Lang
-  dict: Dict
-  onBack: () => void
+  /** Tells the header when the big scoreboard has scrolled away. */
+  onScoreHidden: (hidden: boolean) => void
+  onOpenPlayer: (tag: string) => void
 }) {
+  const { data, lang, dict } = ctx
+  const [section, setSection] = useState<Section>('summary')
+  const board = useRef<HTMLDivElement>(null)
   const match = data.report.matches.find((item) => item.matchId === matchId)
-  if (!match) {
-    return (
-      <div className="tab-enter space-y-4">
-        <button type="button" onClick={onBack} className="text-sm text-cyan">
-          {dict.matches.back}
-        </button>
-        <p className="text-mute">{dict.matches.missing}</p>
-      </div>
-    )
+
+  useEffect(() => {
+    if (!board.current) return
+    const watch = new IntersectionObserver(([entry]) => onScoreHidden(!entry.isIntersecting), { rootMargin: '-120px 0px 0px' })
+    watch.observe(board.current)
+    return () => {
+      watch.disconnect()
+      onScoreHidden(false)
+    }
+  }, [matchId, onScoreHidden])
+
+  if (!match) return <EmptyState>{dict.matches.missing}</EmptyState>
+
+  const cards = ctx.cards.filter((card) => card.match.matchId === matchId)
+  const reaction = data.reactions[matchId]
+  const reportText = reaction ? (lang === 'ru' ? reaction.ru || reaction.en : reaction.en || reaction.ru) : ''
+  const sections: Section[] = reportText ? ['summary', 'players', 'report'] : ['summary', 'players']
+  const labels: Record<Section, string> = {
+    summary: dict.matches.summary,
+    players: dict.matches.players,
+    report: dict.matches.ratReport,
   }
 
-  const names = new Map(data.report.players_all.map((player) => [player.gamertag, player.name]))
-  const events = match.events ?? []
-  const reaction = data.reactions[match.matchId]
-  const reportText = reaction ? (lang === 'ru' ? reaction.ru || reaction.en : reaction.en || reaction.ru) : ''
-  const played = match.played_at ?? match.date
-
   return (
-    <div className="tab-enter space-y-4">
-      <button type="button" onClick={onBack} className="text-sm text-cyan">
-        {dict.matches.back}
-      </button>
+    <div>
+      <div
+        ref={board}
+        className="-mx-4 -mt-3 px-4 pb-3 pt-5"
+        style={
+          cards[0] ? { background: `radial-gradient(65% 58% at 50% 44%, ${SKINS[cards[0].kind].glow}4d, transparent)` } : undefined
+        }
+      >
+        <Scoreboard match={match} ctx={ctx} heading />
+      </div>
+      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-page md:top-[6.75rem]">
+        <UnderlineTabs
+          label={match.opponent}
+          items={sections.map((id) => ({ id, label: labels[id] }))}
+          active={section}
+          onChange={setSection}
+        />
+      </div>
+      <div className="pt-3">
+        <Pager ids={sections} active={section} onChange={setSection}>
+          {section === 'summary' ? <Summary ctx={ctx} match={match} /> : null}
+          {section === 'players' ? <Players ctx={ctx} match={match} onOpenPlayer={onOpenPlayer} /> : null}
+          {section === 'report' && reaction ? <Report ctx={ctx} reaction={reaction} text={reportText} /> : null}
+        </Pager>
+      </div>
+    </div>
+  )
+}
 
-      <Panel>
-        <Kicker>{dict.matches.vs}</Kicker>
-        <div className="mt-1 font-display text-5xl leading-none">{displayScore(match)}</div>
-        <h1 className="mt-2 font-display text-3xl uppercase leading-none">{match.opponent}</h1>
-        <p className="mt-2 text-sm text-mute">
-          {match.played_at ? formatPragueStamp(match.played_at, lang) : played}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <ResultChip result={match.result} dict={dict} long />
-          <span className="rounded-md border border-white/15 px-2 py-0.5 font-display text-sm tracking-wider text-mute">
-            {statusLabel(match.result, dict)}
-          </span>
-        </div>
-        {match.actual_score &&
-        (match.actual_score[0] !== match.ea_score[0] || match.actual_score[1] !== match.ea_score[1]) ? (
-          <p className="mt-2 text-xs text-mute">
-            {dict.matches.eaScore} {scoreText(match.ea_score)} · {dict.matches.actual} {scoreText(match.actual_score)}
-          </p>
-        ) : null}
+function Summary({ ctx, match }: { ctx: CardContext; match: Match }) {
+  const { dict, lang } = ctx
+  const cards = ctx.cards.filter((card) => card.match.matchId === match.matchId)
+  const events = match.events ?? []
+  return (
+    <div className="space-y-3">
+      {cards.length ? (
+        <Panel title={dict.cards.matchCards}>
+          <CardStrip ctx={ctx} cards={cards} />
+        </Panel>
+      ) : (
+        <EmptyState>{dict.cards.noMatchCards}</EmptyState>
+      )}
+      <Panel title={dict.matches.events}>
+        {events.length ? (
+          <ul className="rows -mx-4 -mb-2">
+            {events.map((event, index) => (
+              <li key={`${event.kind}-${event.player ?? 'team'}-${index}`} className="flex min-h-12 items-center gap-3 px-4 py-2 text-[15px] leading-snug">
+                <EventIcon kind={event.kind} />
+                <span className="flex-1">{lang === 'ru' ? event.ru || event.en : event.en || event.ru}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-mute">{dict.matches.noEvents}</p>
+        )}
       </Panel>
+    </div>
+  )
+}
 
-      {events.length ? (
-        <div className="flex flex-wrap gap-2">
-          {events.map((event, index) => (
-            <span
-              key={`${event.kind}-${event.player ?? 'team'}-${index}`}
-              className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-sm text-ink"
-            >
-              {lang === 'ru' ? event.ru || event.en : event.en || event.ru}
-            </span>
-          ))}
-        </div>
-      ) : null}
+function Players({ ctx, match, onOpenPlayer }: { ctx: CardContext; match: Match; onOpenPlayer: (tag: string) => void }) {
+  const { dict, lang } = ctx
+  const names = new Map(ctx.data.report.players_all.map((player) => [player.gamertag, player.name]))
+  const heads = [dict.stats.gls, dict.stats.ast, dict.stats.sho, dict.stats.pas, dict.stats.tkl, dict.matches.minutes]
+  return (
+    <section className="overflow-x-auto rounded-2xl bg-panel" data-hscroll>
+      <table className="w-full border-collapse text-[13px] tabular-nums sm:text-sm">
+        <caption className="px-4 pb-1 pt-4 text-left text-base font-semibold">{dict.matches.stats}</caption>
+        <thead>
+          <tr className="text-[11px] text-mute sm:text-xs">
+            <th className="sticky left-0 z-10 bg-panel py-2 pl-3 pr-1 text-left font-medium">{dict.matches.player}</th>
+            <th className="px-1 font-medium">{dict.stats.rat}</th>
+            {heads.map((head) => (
+              <th key={head} className="px-1 font-medium last:pr-3">
+                {head}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {match.players
+            .slice()
+            .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
+            .map((row) => (
+              <tr key={row.gamertag} className="border-t border-line text-center">
+                <td className="sticky left-0 z-10 bg-panel py-2 pl-3 pr-1 text-left">
+                  <button type="button" onClick={() => onOpenPlayer(row.gamertag)} className="flex min-h-11 items-center gap-2 text-left">
+                    <PlayerChip ctx={ctx} gamertag={row.gamertag} className="w-6" />
+                    <span>
+                      <span className="block font-semibold">{shortName(row.gamertag, lang, names.get(row.gamertag))}</span>
+                      <span className="block text-xs text-mute">
+                        {[row.mom ? dict.matches.motm : '', row.redcards ? `${dict.squad.reds}: ${row.redcards}` : ''].filter(Boolean).join(', ')}
+                      </span>
+                    </span>
+                  </button>
+                </td>
+                <td className="px-1">
+                  <Rating value={row.rating} />
+                </td>
+                <td className="px-1">{row.goals}</td>
+                <td className="px-1">{row.assists}</td>
+                <td className="px-1">{row.shots}</td>
+                <td className="px-1">
+                  {row.passesmade}/{row.passattempts}
+                </td>
+                <td className="px-1">
+                  {row.tacklesmade}/{row.tackleattempts}
+                </td>
+                <td className="px-1 pr-3">{Math.round(row.secondsPlayed / 60)}'</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
 
-      <Panel className="overflow-x-auto px-3">
-        <Kicker>{dict.matches.stats}</Kicker>
-        <table className="mt-3 w-full border-collapse text-left text-[11px]">
-          <thead>
-            <tr className="uppercase tracking-wider text-mute">
-              <th className="pb-2 pr-1 font-medium">{dict.matches.player}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.rat}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.gls}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.ast}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.sho}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.pas}</th>
-              <th className="pb-2 pr-1 font-medium">{dict.stats.tkl}</th>
-              <th className="pb-2 font-medium">{dict.matches.minutes}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {match.players
-              .slice()
-              .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
-              .map((player) => (
-                <tr key={player.gamertag} className="border-t border-white/8">
-                  <td className="py-2 pr-1">
-                    <div className="max-w-[6.4rem] text-xs leading-tight">{loc(names.get(player.gamertag), lang) || player.gamertag}</div>
-                    <div className="text-[10px] text-mute">
-                      {player.mom ? dict.matches.motm : null}
-                      {player.mom && player.redcards ? ' · ' : null}
-                      {player.redcards ? `${dict.squad.reds} ${player.redcards}` : null}
-                    </div>
-                  </td>
-                  <td className="py-2 pr-1 font-display text-base text-cyan">{num(player.rating, 1)}</td>
-                  <td className="py-2 pr-1">{player.goals}</td>
-                  <td className="py-2 pr-1">{player.assists}</td>
-                  <td className="py-2 pr-1">{player.shots}</td>
-                  <td className="py-2 pr-1">
-                    {player.passesmade}/{player.passattempts}
-                  </td>
-                  <td className="py-2 pr-1">
-                    {player.tacklesmade}/{player.tackleattempts}
-                  </td>
-                  <td className="py-2">{Math.round(player.secondsPlayed / 60)}'</td>
-                </tr>
-              ))}
-          </tbody>
-        </table>
-      </Panel>
-
-      {reaction && reportText ? (
-        <Panel>
-          <Kicker>{dict.matches.ratReport}</Kicker>
-          <p className="mt-1 text-xs text-mute">
+function Report({ ctx, reaction, text }: { ctx: CardContext; reaction: Reaction; text: string }) {
+  const { dict, lang } = ctx
+  return (
+    <Panel>
+      <div className="flex items-center gap-3">
+        <img src="/lore/rat-portrait.webp" alt="" className="h-12 w-12 rounded-full object-cover object-[20%_0%]" />
+        <div>
+          <h2 className="text-base font-semibold">{dict.matches.ratReport}</h2>
+          <p className="text-xs text-mute">
             {dict.matches.writtenAt} {formatPragueStamp(reaction.written_at, lang)}
           </p>
-          <div
-            className="rat-report mt-3 space-y-3 text-sm leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(reportText) }}
-          />
-        </Panel>
-      ) : null}
-    </div>
+        </div>
+      </div>
+      <div
+        className="rat-report mt-4 max-w-prose space-y-3 text-[15px] leading-relaxed"
+        dangerouslySetInnerHTML={{ __html: renderMarkdown(text) }}
+      />
+    </Panel>
   )
 }

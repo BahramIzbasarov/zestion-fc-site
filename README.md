@@ -48,13 +48,17 @@ The script copies these files into `public/data/`:
 - `report.schema.json` — schema reference, including the split DNF goal fields
 - `report.en.md` / `report.ru.md` — human-readable reports, stored with the data
 
-The Awards tab reads the Ballon d'Rat winner from `club_page_awards.json`. Rage-quit scores use `our_dnf_actual_goals_*` and `opp_dnf_actual_goals_*`, kept apart from completed-match goals.
+The Awards section of the Club tab reads the Ballon d'Rat winner from `club_page_awards.json`. Rage-quit scores use `our_dnf_actual_goals_*` and `opp_dnf_actual_goals_*`, kept apart from completed-match goals.
 
-The Awards and Home tabs read the Ballon d'Rat race, weekly power ranking, momentum, and biggest win and defeat from those files. Nothing in those panels is hardcoded.
+The Awards section and the Home tab read the Ballon d'Rat race, weekly power ranking, momentum, and biggest win and defeat from those files. Nothing in those panels is hardcoded.
 
 Every tab and each match page shows `data_as_of` and `latest_match` in Europe/Prague time. A match URL is `#/matches/<matchId>`. The match page shows the score, `played_at`, status, event badges, the player stats table, and the Rat's report from `reactions.json` when that match has one. Report Markdown is escaped before it is rendered.
 
 Do not hardcode scores, ratings, or award winners in the UI. Lore such as positions and nicknames lives in `src/lib/lore.ts`.
+
+## Cards
+
+A strong or shameful performance earns the player a special card: hat-trick, perfect 10, saviour, red mist, and so on. The site works them out from the match data on load, so a new match brings new cards without a rebuild. The rules are listed in the Cards tab and live in `src/lib/cards.ts`.
 
 ## OVR
 

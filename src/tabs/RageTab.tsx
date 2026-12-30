@@ -1,109 +1,101 @@
-import { EmptyState, Headline, Kicker, Panel } from '../components/ui'
-import type { Dict } from '../i18n'
+import type { CardContext } from '../components/CardViews'
+import { ChevronIcon } from '../components/icons'
+import { Ranking } from '../components/Ranking'
+import { EmptyState, Fact, Headline, Panel } from '../components/ui'
 import { loc } from '../i18n'
 import { formatDate, scoreText } from '../lib/format'
-import type { ClubData, Lang } from '../types'
 
-export function RageTab({ data, lang, dict }: { data: ClubData; lang: Lang; dict: Dict }) {
+export function RageTab({
+  ctx,
+  onOpenMatch,
+  onOpenPlayer,
+}: {
+  ctx: CardContext
+  onOpenMatch: (id: string) => void
+  onOpenPlayer: (tag: string) => void
+}) {
+  const { data, lang, dict } = ctx
   const rage = data.report.rage_quits
+  const archive = data.report.archive
   const board = rage.per_player
     .slice()
     .sort((a, b) => (b.left_first ?? 0) - (a.left_first ?? 0) || b.dnf_matches - a.dnf_matches)
 
   return (
-    <div className="tab-enter space-y-4">
-      <Headline value={rage.points_thrown_away} label={dict.rage.headline} />
-      <div className="grid grid-cols-2 gap-3">
-        <Panel>
-          <Kicker>{dict.rage.dnfLosses}</Kicker>
-          <div className="font-display text-4xl">{rage.dnf_losses}</div>
-        </Panel>
-        <Panel>
-          <Kicker>{dict.rage.oppQuits}</Kicker>
-          <div className="font-display text-4xl">{rage.dnf_wins_opponent_quit}</div>
-        </Panel>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        <Panel>
-          <Kicker>{dict.rage.ourQuitScore}</Kicker>
-          <div className="font-display text-4xl">
-            {data.report.archive.our_dnf_actual_goals_for ?? '—'}:{data.report.archive.our_dnf_actual_goals_against ?? '—'}
-          </div>
-        </Panel>
-        <Panel>
-          <Kicker>{dict.rage.oppQuitScore}</Kicker>
-          <div className="font-display text-4xl">
-            {data.report.archive.opp_dnf_actual_goals_for ?? '—'}:{data.report.archive.opp_dnf_actual_goals_against ?? '—'}
-          </div>
-        </Panel>
-      </div>
-      <Panel>
-        <Kicker>{dict.rage.completedGoals}</Kicker>
-        <div className="font-display text-4xl">
-          {data.report.archive.goals_for_completed}:{data.report.archive.goals_against_completed}
+    <div className="space-y-3">
+      <Headline value={rage.points_thrown_away} label={dict.rage.headline}>
+        <div className="flex gap-5 text-right">
+          <Fact label={dict.rage.dnfLosses}>{rage.dnf_losses}</Fact>
+          <Fact label={dict.rage.oppQuits}>{rage.dnf_wins_opponent_quit}</Fact>
         </div>
-        <p className="mt-1 text-xs text-mute">{dict.rage.dnfNote}</p>
-      </Panel>
+      </Headline>
 
-      {rage.matches.length === 0 ? (
-        <EmptyState>{dict.rage.empty}</EmptyState>
-      ) : (
-        <>
+      <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
+        <div className="space-y-3">
           <Panel>
-            <Kicker>{dict.rage.leaderboard}</Kicker>
-            <ol className="mt-3 space-y-2">
-              {board.map((p, i) => (
-                <li key={p.gamertag} className="flex items-center justify-between rounded-xl bg-white/4 px-3 py-2">
-                  <span>
-                    <span className="font-display text-xl text-loss">{i + 1}</span> {loc(p.name, lang)}
-                  </span>
-                  <span className="text-sm text-mute">
-                    {dict.rage.leftFirst} {p.left_first ?? 0} · {dict.rage.dnfSquad} {p.dnf_matches}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <div className="grid grid-cols-3 gap-3">
+              <Fact label={dict.rage.ourQuitScore}>
+                {archive.our_dnf_actual_goals_for ?? '–'}:{archive.our_dnf_actual_goals_against ?? '–'}
+              </Fact>
+              <Fact label={dict.rage.oppQuitScore}>
+                {archive.opp_dnf_actual_goals_for ?? '–'}:{archive.opp_dnf_actual_goals_against ?? '–'}
+              </Fact>
+              <Fact label={dict.rage.completedGoals}>
+                {archive.goals_for_completed}:{archive.goals_against_completed}
+              </Fact>
+            </div>
+            <p className="mt-4 text-xs text-mute">{dict.rage.dnfNote}</p>
           </Panel>
 
-          <div className="space-y-3">
-            <Kicker>{dict.rage.timeline}</Kicker>
-            {rage.matches.map((m) => (
-              <Panel key={m.matchId}>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-display text-2xl uppercase leading-none">{m.opponent}</div>
-                    <div className="text-xs text-mute">{formatDate(m.date, lang)}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-display text-2xl">{scoreText(m.ea_score)}</div>
-                    <div className="text-xs text-mute">
-                      {dict.matches.actual} {scoreText(m.actual_score)}
-                    </div>
-                  </div>
-                </div>
-                <p className="mt-2 text-sm text-loss">
-                  {m.all_left_together
+          {rage.matches.length ? (
+            <Panel title={dict.rage.leaderboard}>
+              <Ranking
+                ctx={ctx}
+                onOpenPlayer={onOpenPlayer}
+                rows={board.map((row) => ({ ...row, value: row.left_first ?? 0, note: `${dict.rage.dnfSquad}: ${row.dnf_matches}` }))}
+              />
+            </Panel>
+          ) : (
+            <EmptyState>{dict.rage.empty}</EmptyState>
+          )}
+        </div>
+
+        {rage.matches.length ? (
+          <section className="space-y-3">
+            <h2 className="px-1 pt-2 text-base font-semibold">{dict.rage.timeline}</h2>
+            {rage.matches.map((match) => (
+              <Panel key={match.matchId}>
+                <button type="button" onClick={() => onOpenMatch(match.matchId)} className="press flex w-full items-center gap-3 text-left">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[15px] font-semibold">{match.opponent}</span>
+                    <span className="block text-xs text-mute">{formatDate(match.date, lang)}</span>
+                  </span>
+                  <span className="text-right">
+                    <span className="block font-display text-3xl leading-none tabular-nums">{scoreText(match.actual_score ?? match.ea_score)}</span>
+                    <span className="block text-xs text-mute">
+                      {dict.matches.eaScore} {scoreText(match.ea_score)}
+                    </span>
+                  </span>
+                  <ChevronIcon />
+                </button>
+                <p className="mt-3 text-sm text-loss">
+                  {match.all_left_together
                     ? dict.rage.together
-                    : `${dict.rage.leftFirst}: ${m.first_leaver_names.map((n) => loc(n, lang)).join(', ')}`}
-                  {m.first_leaver_minute != null ? ` · ~${m.first_leaver_minute}'` : ''}
+                    : `${dict.rage.leftFirst}: ${match.first_leaver_names.map((name) => loc(name, lang)).join(', ')}`}
+                  {match.first_leaver_minute != null ? `, ~${match.first_leaver_minute}'` : ''}
                 </p>
-                <ol className="mt-3 space-y-2">
-                  {m.leave_order.map((row) => {
-                    const skipped = m.not_played.includes(row.gamertag) || row.secondsPlayed === 0
+                <ol className="mt-3 space-y-2.5">
+                  {match.leave_order.map((row) => {
+                    const skipped = match.not_played.includes(row.gamertag) || row.secondsPlayed === 0
                     return (
                       <li key={row.gamertag} className="text-sm">
                         <div className="mb-1 flex items-center justify-between gap-2">
-                          <span className="text-mute">{loc(row.name, lang)}</span>
-                          <span className="font-display text-cyan">
-                            {skipped ? dict.rage.didNotPlay : `~${row.minute}'`}
-                          </span>
+                          <span>{loc(row.name, lang)}</span>
+                          <span className="tabular-nums text-mute">{skipped ? dict.rage.didNotPlay : `~${row.minute}'`}</span>
                         </div>
                         {skipped ? null : (
-                          <span className="block h-1.5 rounded-full bg-white/8">
-                            <span
-                              className="block h-1.5 rounded-full bg-loss/80"
-                              style={{ width: `${Math.min(100, (row.minute / 90) * 100)}%` }}
-                            />
+                          <span className="block h-1.5 rounded-full bg-raised">
+                            <span className="block h-1.5 rounded-full bg-loss" style={{ width: `${Math.min(100, (row.minute / 90) * 100)}%` }} />
                           </span>
                         )}
                       </li>
@@ -112,9 +104,9 @@ export function RageTab({ data, lang, dict }: { data: ClubData; lang: Lang; dict
                 </ol>
               </Panel>
             ))}
-          </div>
-        </>
-      )}
+          </section>
+        ) : null}
+      </div>
     </div>
   )
 }
