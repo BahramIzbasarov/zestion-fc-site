@@ -1,0 +1,312 @@
+{
+  "ballonDRat": {
+    "winner": "Farhad",
+    "detail": "Score 4.84 · 14 G, 8 A, 0 MOTM, avg 7.31, 0 red, left first 0x, 15 games. Runner-up: Baha (4.73)"
+  },
+  "rageQuitterOfYear": {
+    "winner": "Andy (Tomáš Toman)",
+    "detail": "Left first 3x"
+  },
+  "powerRankings": [
+    {
+      "name": "Viktor (Pessi)",
+      "note": "2026-W53 · Score 8.03 · No change",
+      "rank": 1,
+      "score": 8.03,
+      "games": 22,
+      "goals": 15,
+      "assists": 12,
+      "avgRating": 7.54,
+      "previousRank": 1,
+      "movement": "No change"
+    },
+    {
+      "name": "Farhad",
+      "note": "2026-W53 · Score 8.0 · ↑ 3 from 5",
+      "rank": 2,
+      "score": 8.0,
+      "games": 14,
+      "goals": 14,
+      "assists": 7,
+      "avgRating": 7.35,
+      "previousRank": 5,
+      "movement": "↑ 3"
+    },
+    {
+      "name": "Baha",
+      "note": "2026-W53 · Score 7.86 · No change",
+      "rank": 3,
+      "score": 7.86,
+      "games": 16,
+      "goals": 13,
+      "assists": 8,
+      "avgRating": 7.23,
+      "previousRank": 3,
+      "movement": "No change"
+    },
+    {
+      "name": "Andy (Tomáš Toman)",
+      "note": "2026-W53 · Score 7.8 · ↓ 2 from 2",
+      "rank": 4,
+      "score": 7.8,
+      "games": 11,
+      "goals": 3,
+      "assists": 1,
+      "avgRating": 7.69,
+      "previousRank": 2,
+      "movement": "↓ 2"
+    },
+    {
+      "name": "Rauf (coach)",
+      "note": "2026-W53 · Score 7.08 · ↓ 1 from 4",
+      "rank": 5,
+      "score": 7.08,
+      "games": 21,
+      "goals": 14,
+      "assists": 18,
+      "avgRating": 6.53,
+      "previousRank": 4,
+      "movement": "↓ 1"
+    }
+  ],
+  "rankingWeek": {
+    "week": "2026-W53",
+    "matches": 25,
+    "from": "2026-12-28T20:03",
+    "to": "2026-12-30T20:26",
+    "previousWeek": "2026-W52"
+  },
+  "other": [
+    {
+      "title": "Ghost Award",
+      "winner": "Farhad",
+      "detail": "14 G + 8 A in 15 of 26 matches",
+      "criterion": "Most goals and assists per game among players with 3+ games who played under 60% of all matches."
+    },
+    {
+      "title": "Iron Man",
+      "winner": "Viktor (Pessi)",
+      "detail": "1718 min in 23 games",
+      "criterion": "Most minutes played."
+    },
+    {
+      "title": "Sniper",
+      "winner": "Farhad",
+      "detail": "14 goals from 31 shots (45%)",
+      "criterion": "Best shot conversion, min 5 shots."
+    },
+    {
+      "title": "Playmaker",
+      "winner": "Rauf (coach)",
+      "detail": "18 assists in 22 games",
+      "criterion": "Most assists."
+    },
+    {
+      "title": "Red Menace",
+      "winner": "Viktor (Pessi)",
+      "detail": "4 red cards in 23 games",
+      "criterion": "Most red cards."
+    },
+    {
+      "title": "Golden Mustard",
+      "winner": "Viktor (Pessi)",
+      "detail": "11 yellow cards in 23 games",
+      "criterion": "Most yellow cards. Yellow cards come from EA event counters and are unverified."
+    }
+  ],
+  "story": {
+    "momentum": {
+      "label": "on the rise",
+      "trend": "up",
+      "periods": [
+        {
+          "label": "Latest 5 matches",
+          "matches": 5,
+          "points": 6,
+          "ppg": 1.2,
+          "wins": 2,
+          "draws": 0,
+          "losses": 2,
+          "quits": 1,
+          "goals": "15–21"
+        },
+        {
+          "label": "Previous 5 matches",
+          "matches": 5,
+          "points": 3,
+          "ppg": 0.6,
+          "wins": 1,
+          "draws": 0,
+          "losses": 4,
+          "quits": 0,
+          "goals": "16–21"
+        }
+      ]
+    },
+    "teamStreaks": [
+      {
+        "label": "Wins in a row",
+        "current": 1,
+        "longest": 2,
+        "since": "30 Dec, 20:26 vs FantaCalcio"
+      },
+      {
+        "label": "Losses in a row (incl. our DNF)",
+        "current": 0,
+        "longest": 4,
+        "since": "—"
+      },
+      {
+        "label": "Unbeaten (wins, draws, opponent quits)",
+        "current": 1,
+        "longest": 2,
+        "since": "30 Dec, 20:26 vs FantaCalcio"
+      },
+      {
+        "label": "Winless (draws, losses, our DNF)",
+        "current": 0,
+        "longest": 4,
+        "since": "—"
+      },
+      {
+        "label": "Our rage-quits in a row",
+        "current": 0,
+        "longest": 2,
+        "since": "—"
+      },
+      {
+        "label": "Opponent quits in a row",
+        "current": 0,
+        "longest": 1,
+        "since": "—"
+      },
+      {
+        "label": "Completed matches in a row",
+        "current": 2,
+        "longest": 7,
+        "since": "30 Dec, 20:05 vs Emekli Spor"
+      },
+      {
+        "label": "Clean sheets in a row (completed matches)",
+        "current": 0,
+        "longest": 0,
+        "since": "—"
+      },
+      {
+        "label": "Team scored in a row (real score in DNF)",
+        "current": 14,
+        "longest": 14,
+        "since": "29 Dec, 20:59 vs Destroyers"
+      }
+    ],
+    "playerStreaks": [
+      {
+        "name": "Viktor (Pessi)",
+        "games": 23,
+        "scoring": 1,
+        "goalDrought": 0,
+        "redCards": 4,
+        "cleanDiscipline": 13,
+        "firstToLeave": 0
+      },
+      {
+        "name": "Rauf (coach)",
+        "games": 22,
+        "scoring": 3,
+        "goalDrought": 0,
+        "redCards": 1,
+        "cleanDiscipline": 16,
+        "firstToLeave": 2
+      },
+      {
+        "name": "Baha",
+        "games": 17,
+        "scoring": 3,
+        "goalDrought": 0,
+        "redCards": 0,
+        "cleanDiscipline": 17,
+        "firstToLeave": 0
+      },
+      {
+        "name": "Farhad",
+        "games": 15,
+        "scoring": 3,
+        "goalDrought": 0,
+        "redCards": 0,
+        "cleanDiscipline": 15,
+        "firstToLeave": 0
+      },
+      {
+        "name": "Andy (Tomáš Toman)",
+        "games": 12,
+        "scoring": 0,
+        "goalDrought": 3,
+        "redCards": 0,
+        "cleanDiscipline": 12,
+        "firstToLeave": 3
+      }
+    ],
+    "records": [
+      {
+        "label": "Biggest win (goal difference)",
+        "value": "5",
+        "detail": "30 Dec, 19:46 vs Fc SCHERLI · 5–0"
+      },
+      {
+        "label": "Biggest loss (goal difference)",
+        "value": "5",
+        "detail": "30 Dec, 18:19 vs SG NORDKONDOR · 1–6"
+      },
+      {
+        "label": "Most goals by a player in a match",
+        "value": "4",
+        "detail": "Rauf (coach) — 28 Dec, 21:11 vs Vfb Oldstars · 6–3"
+      },
+      {
+        "label": "Most goals + assists in a match",
+        "value": "7",
+        "detail": "Rauf (coach) — 28 Dec, 21:11 vs Vfb Oldstars · 6–3"
+      },
+      {
+        "label": "Highest rating",
+        "value": "10.0",
+        "detail": "Viktor (Pessi) — 30 Dec, 19:46 vs Fc SCHERLI · 5–0"
+      },
+      {
+        "label": "Most assists in a match",
+        "value": "4",
+        "detail": "Rauf (coach) — 28 Dec, 22:59 vs ToeSukkers · 5–6"
+      },
+      {
+        "label": "Most goals in a completed match",
+        "value": "11",
+        "detail": "28 Dec, 22:59 vs ToeSukkers · 5–6"
+      },
+      {
+        "label": "Strongest opponent beaten (rating)",
+        "value": "1642",
+        "detail": "27 Dec, 23:42 vs Red Nuggets · 3–1 — approximate rating"
+      },
+      {
+        "label": "Fastest rage-quit",
+        "value": "31'",
+        "detail": "28 Dec, 20:37 vs Heja Gundis · 0–3"
+      },
+      {
+        "label": "Latest rage-quit",
+        "value": "75'",
+        "detail": "29 Dec, 00:00 vs 4EckSekte · 1–3"
+      },
+      {
+        "label": "Longest winning streak",
+        "value": "2",
+        "detail": "—"
+      },
+      {
+        "label": "Longest unbeaten run",
+        "value": "2",
+        "detail": "—"
+      }
+    ]
+  }
+}

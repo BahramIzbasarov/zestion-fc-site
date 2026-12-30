@@ -1,0 +1,133 @@
+# Zestion FC
+
+Notes for a coding agent working on this site. Human overview: `README.md`.
+
+## Stack
+
+- Vite, React 19, TypeScript, Tailwind CSS 4
+- Recharts for the opponents chart
+- Fonts: Barlow Condensed and Outfit, via `@fontsource`
+- Static site. `npm run build` writes `dist/`. There is no app server and no database.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run lint` runs oxlint. `npm run build` runs `tsc -b` and then Vite.
+
+## Project structure
+
+```
+index.html                 App shell, favicon, link-preview tags
+src/main.tsx               React mount
+src/App.tsx                Hash routing, language toggle, data load, tab chrome
+src/i18n.ts                EN and RU UI strings
+src/types.ts               Types for the loaded JSON
+src/index.css              Tailwind entry and a few shared classes
+src/tabs/                  One file per tab, plus MatchPage
+src/components/            Cards, sheets, shared UI, data-as-of line
+src/lib/load.ts            Runtime data fetch and fallback
+src/lib/format.ts          Scores, dates, Prague timestamps
+src/lib/club.ts            Ballon race, weekly power, biggest win/defeat
+src/lib/ovr.ts             Player card OVR
+src/lib/lore.ts            Positions and nicknames that are not in the JSON
+src/lib/markdown.ts        Escaped Markdown for Rat reports
+public/data/               Bundled fallback copy of the club files
+public/lore/               Club images
+public/og.jpg              Link preview image
+scripts/update-data.sh     Copies a data drop into public/data/
+```
+
+## Routing and tabs
+
+Routing is hash-based. Reloading a hash URL works on the static host.
+
+| Hash | View |
+| --- | --- |
+| `#/home` or empty | Home |
+| `#/squad` | Squad |
+| `#/squad/<gamertag>` | Squad, with that player's sheet open |
+| `#/matches` | Match list |
+| `#/matches/<matchId>` | Match detail page |
+| `#/rage` | Rage-quits |
+| `#/opponents` | Opponents |
+| `#/awards` | Awards and records |
+
+`src/App.tsx` reads the hash on load and on `hashchange`. An unknown hash falls back to Home.
+
+The six tabs are Home, Squad, Matches, Rage-quits, Opponents, and Awards. Desktop uses the header nav. Mobile uses the bottom nav. Tapping a match goes to `#/matches/<matchId>`. That match page is a full view, not a sheet. A player sheet stays on the squad route.
+
+English is the default. The EN/RU control writes `zestion-lang` in `localStorage`. `ru` selects Russian; anything else stays English.
+
+## Data contract
+
+This contract must not break. The owner's bots maintain the data loading inputs and the JSON format. Site structure, tabs, navigation, layout, and styling are free to change, as long as the site still reads this contract.
+
+### Runtime fetch
+
+At runtime the site fetches every club file from:
+
+`https://raw.githubusercontent.com/BahramIzbasarov/zestion-fc-data/main/data/`
+
+Required files, all of them:
+
+- `report.json`
+- `narrative.json`
+- `opponents.json`
+- `jokes.json`
+- `club_page_awards.json`
+- `reactions.json`
+- `report.en.md`
+- `report.ru.md`
+- `report.schema.json`
+
+The host serves these as `text/plain` with `max-age=300`. Read the body as text and parse JSON yourself. Do not rely on `response.json()` or on a JSON content type. CORS currently allows the browser fetch. A new match must show up without a rebuild: the app loads on open, again when the tab becomes visible, and every five minutes.
+
+If the remote fetch fails, fall back to the bundled copy in `public/data/`, served at `/data/`. Keep the same file names there. `scripts/update-data.sh` refreshes that fallback. The fallback is a snapshot; the live source is the GitHub URL above.
+
+`src/lib/load.ts` is the data loading layer. Keep the remote URL, the file list, text parsing, and the bundled fallback compatible with the published files.
+
+### Field names
+
+`report.schema.json` is the field reference, including `_files`. Read that schema before changing how a field is used. Do not rename fields, and do not invent replacements for them.
+
+Important names the site already depends on:
+
+- `report.json` `data_as_of`: ISO time with the Prague offset. This is when the published content last changed.
+- `report.json` `latest_match`: `{ matchId, timestamp, opponent, score }`. `score` is `Zestion:opponent`, and for a DNF match it is the real score at abandonment.
+- `report.json` `matches[]`: `matchId`, `opponent`, `result`, `ea_score`, `actual_score`, `played_at`, `events`, `players`.
+- `result` values: `win`, `draw`, `loss`, `dnf_loss` (we quit), `dnf_win` (they quit).
+- `matches[].events[]`: `{ kind, player, en, ru, value }`. `player` is a gamertag or null. Render an unknown `kind` from the `en` / `ru` text.
+- Event kinds currently documented in `_files.events.kinds`: `hat_trick`, `brace`, `perfect_10`, `motm`, `red_card`, `clean_sheet`, `biggest_win`, `biggest_loss`, `opponent_quit`, `we_quit`, `left_early`, `late_join`, `scoring_streak`, `losing_streak_broken`, `winning_streak_broken`, `unattributed_goals`, `comeback`.
+- `reactions.json` is an object keyed by `matchId`. Each value is `{ matchId, en, ru, written_at, card? }`. `en` and `ru` may contain Markdown. Ignore `card`.
+- `club_page_awards.json` `ballonDRat.winner` is the Ballon d'Rat winner. Read the winner from that file.
+- DNF goal totals stay split: `our_dnf_actual_goals_for` / `our_dnf_actual_goals_against` and `opp_dnf_actual_goals_for` / `opp_dnf_actual_goals_against`. Completed-match goals are `goals_for_completed` / `goals_against_completed`. Keep DNF scores out of completed-match averages.
+
+Do not hardcode scores, ratings, award winners, or match counts in the UI. Lore that is not in the JSON, such as positions and nicknames, lives in `src/lib/lore.ts`.
+
+### Match routes and deep links
+
+A match URL is `#/matches/<matchId>`, where `matchId` is `report.json` `matches[].matchId`. Opening or reloading that URL must show the same match. The current page shows, from top to bottom:
+
+- score, opponent, `played_at`, and status: completed, DNF we quit, or DNF they quit
+- event badges from `matches[].events`
+- the player stats table for that match
+- the Rat's report from `reactions.json` when that match has one
+
+Hide the Rat's report entirely when the match has no entry. Render report Markdown safely: escape the source and do not pass raw HTML through. Follow the EN/RU toggle, and show `written_at`.
+
+### Language and the data-as-of line
+
+Every tab and each match page shows a data-as-of line built from `data_as_of` and `latest_match`, in Europe/Prague time, following the EN/RU toggle. The current English line looks like `EA data as of 20:41, 30 Dec · last match: FantaCalcio 5:4`. The wording can change with the layout. The line still has to use those fields and Prague time.
+
+## Production
+
+Production is published from Grok Build, at `https://zestion-fc.apps.grok.bot`. Work on a branch. The owner asks to have that branch merged and the site republished. A data-only change in the GitHub data repo does not need a site rebuild. A code change does need a republish after merge.

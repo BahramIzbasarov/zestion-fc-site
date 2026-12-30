@@ -1,0 +1,2940 @@
+{
+  "version": 1,
+  "cooldown_recaps": 5,
+  "created": "2026-12-29T22:12:34+01:00",
+  "updated": "2026-12-30T20:38:12+01:00",
+  "note": "Running gags. recaps[] is the ordered list of posted recaps; a gag/trait/phrase used in any of the last cooldown_recaps recaps is on cooldown. See pipeline/README.md.",
+  "subjects": {
+    "pessi": {
+      "gamertag": "talismanvik",
+      "aliases": [
+        "pessi",
+        "viktor",
+        "victor",
+        "talismanvik",
+        "песси",
+        "виктор"
+      ]
+    },
+    "rauf": {
+      "gamertag": "X_BlackHorse_X",
+      "aliases": [
+        "rauf",
+        "coach",
+        "x_blackhorse_x",
+        "рауф",
+        "тренер"
+      ]
+    },
+    "toman": {
+      "gamertag": "endy_koala",
+      "aliases": [
+        "toman",
+        "tomáš",
+        "tomas",
+        "andy",
+        "endy_koala",
+        "томан",
+        "томаш",
+        "энди"
+      ]
+    },
+    "farhad": {
+      "gamertag": "Farhad_22M",
+      "aliases": [
+        "farhad",
+        "farhad_22m",
+        "фархад",
+        "ghost",
+        "призрак"
+      ]
+    },
+    "baha": {
+      "gamertag": "baha_363636",
+      "aliases": [
+        "baha",
+        "bakhram",
+        "gryaznulka",
+        "baha_363636",
+        "баха",
+        "бахрам",
+        "грязнулька"
+      ]
+    },
+    "tima": {
+      "gamertag": "timondr333",
+      "aliases": [
+        "tima",
+        "timondr333",
+        "тима"
+      ]
+    },
+    "elmar": {
+      "gamertag": "el10mar313",
+      "aliases": [
+        "elmar",
+        "el10mar313",
+        "эльмар"
+      ]
+    },
+    "club": {
+      "gamertag": null,
+      "aliases": [
+        "club",
+        "zestion",
+        "team",
+        "клуб",
+        "команда"
+      ]
+    },
+    "rat": {
+      "gamertag": null,
+      "aliases": [
+        "rat",
+        "narrator",
+        "крыса"
+      ]
+    }
+  },
+  "gags": [
+    {
+      "id": "pessi-red-01",
+      "subject": "pessi",
+      "trait": "red cards",
+      "text": "Pessi's red card arrives like a scheduled train: nobody is surprised, everyone checks the time.",
+      "text_ru": "Красная Pessi приходит как поезд по расписанию: никто не удивлён, все смотрят на часы.",
+      "tags": [
+        "red"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-red-02",
+      "subject": "pessi",
+      "trait": "red cards",
+      "text": "The referee keeps a red card in his pocket with Pessi's name written on it in advance.",
+      "text_ru": "Судья держит в кармане красную с заранее написанным именем Pessi.",
+      "tags": [
+        "red"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "pessi-red-03",
+      "subject": "pessi",
+      "trait": "red cards",
+      "text": "Count Pessi's reds like tree rings: one per bad evening.",
+      "text_ru": "Красные Pessi можно считать как кольца на дереве: по одной за плохой вечер.",
+      "tags": [
+        "red"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-red-04",
+      "subject": "pessi",
+      "trait": "red cards",
+      "text": "A match without a Pessi red is a club event. Hang the bunting.",
+      "text_ru": "Матч без красной Pessi — событие клуба. Вешайте гирлянды.",
+      "tags": [
+        "red",
+        "clean"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "pessi-nored-01",
+      "subject": "pessi",
+      "trait": "clean discipline",
+      "text": "Pessi finished without a red. The Rat demands a steward's inquiry.",
+      "text_ru": "Pessi доиграл без красной. Крыса требует служебного расследования.",
+      "tags": [
+        "clean"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19",
+          "at": "2026-12-30T18:26:44+01:00"
+        }
+      ]
+    },
+    {
+      "id": "pessi-nored-02",
+      "subject": "pessi",
+      "trait": "clean discipline",
+      "text": "Suspiciously well behaved. Either Pessi has matured or the referee was asleep.",
+      "text_ru": "Подозрительно хорошо себя вёл. Либо Pessi повзрослел, либо судья спал.",
+      "tags": [
+        "clean"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-long-01",
+      "subject": "pessi",
+      "trait": "long shots",
+      "text": "Pessi shoots from a postcode the keeper has never visited.",
+      "text_ru": "Pessi бьёт из района, где вратарь ни разу не был.",
+      "tags": [
+        "shot"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "pessi-long-02",
+      "subject": "pessi",
+      "trait": "long shots",
+      "text": "If the ball is in Pessi's feet outside the box, the shot is already on its way.",
+      "text_ru": "Если мяч у Pessi за штрафной, удар уже летит.",
+      "tags": [
+        "shot"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24",
+          "at": "2026-12-29T22:34:16+01:00"
+        }
+      ]
+    },
+    {
+      "id": "pessi-long-03",
+      "subject": "pessi",
+      "trait": "long shots",
+      "text": "Pessi's long shots: half genius, half a message to the goalkeeper's family.",
+      "text_ru": "Дальние удары Pessi: наполовину гений, наполовину послание семье вратаря.",
+      "tags": [
+        "shot"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-ball-01",
+      "subject": "pessi",
+      "trait": "holds the ball",
+      "text": "Pessi keeps the ball so long it starts paying rent.",
+      "text_ru": "Pessi держит мяч так долго, что тот начинает платить за аренду.",
+      "tags": [
+        "ball"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-ball-02",
+      "subject": "pessi",
+      "trait": "holds the ball",
+      "text": "Passing is a team sport. Pessi plays a different sport.",
+      "text_ru": "Пас — командный вид спорта. Pessi играет в другой вид спорта.",
+      "tags": [
+        "ball",
+        "passes"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-ball-03",
+      "subject": "pessi",
+      "trait": "holds the ball",
+      "text": "Teammates have started waving at Pessi just to check he can still see them.",
+      "text_ru": "Партнёры начали махать Pessi, чтобы проверить, видит ли он их ещё.",
+      "tags": [
+        "ball"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-look-01",
+      "subject": "pessi",
+      "trait": "grey cap veteran",
+      "text": "The grey cap has seen more seasons than the club has members.",
+      "text_ru": "Серая кепка видела больше сезонов, чем в клубе участников.",
+      "tags": [
+        "look"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "pessi-look-02",
+      "subject": "pessi",
+      "trait": "grey cap veteran",
+      "text": "Seventy years old and still the fastest to lose his temper.",
+      "text_ru": "Семьдесят лет, а злится быстрее всех.",
+      "tags": [
+        "look",
+        "red"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "pessi-look-03",
+      "subject": "pessi",
+      "trait": "grey cap veteran",
+      "text": "Bald, capped and dangerous: the oldest trick in the league.",
+      "text_ru": "Лысый, в кепке и опасный: старейший трюк лиги.",
+      "tags": [
+        "look"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-name-01",
+      "subject": "rauf",
+      "trait": "changing surnames",
+      "text": "Rauf's surname on the team sheet is whatever the passport office had in stock.",
+      "text_ru": "Фамилия Рауфа в заявке — та, что была на складе паспортного стола.",
+      "tags": [
+        "surname"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-name-02",
+      "subject": "rauf",
+      "trait": "changing surnames",
+      "text": "Same coach, new surname. The club accountant has given up.",
+      "text_ru": "Тот же тренер, новая фамилия. Клубный бухгалтер сдался.",
+      "tags": [
+        "surname"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 3,
+        "matchId": "292406648440230",
+        "date": "29.12.2026 20:59"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 3,
+          "matchId": "292406648440230",
+          "date": "29.12.2026 20:59",
+          "at": "2026-12-29T22:12:34+01:00",
+          "note": "same coach, or another new surname?"
+        }
+      ]
+    },
+    {
+      "id": "rauf-name-03",
+      "subject": "rauf",
+      "trait": "changing surnames",
+      "text": "Tivernetti, Pochettino, Perikuverchi: the coach collects surnames like others collect cards.",
+      "text_ru": "Тивернетти, Покеттино, Перикуверчи: тренер собирает фамилии, как другие карточки.",
+      "tags": [
+        "surname"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-sab-01",
+      "subject": "rauf",
+      "trait": "sabotage theory",
+      "text": "The sabotage theory: whenever we are winning, the coach finds a reason to be elsewhere.",
+      "text_ru": "Теория саботажа: как только мы выигрываем, тренер находит причину оказаться где-то ещё.",
+      "tags": [
+        "sabotage",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-sab-02",
+      "subject": "rauf",
+      "trait": "sabotage theory",
+      "text": "We won after the coach left. The conspiracy board in the basement gets another pin.",
+      "text_ru": "Мы выиграли после ухода тренера. На доске заговора в подвале новая булавка.",
+      "tags": [
+        "sabotage",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-sab-03",
+      "subject": "rauf",
+      "trait": "sabotage theory",
+      "text": "Nobody says sabotage out loud. The Rat writes it in pencil.",
+      "text_ru": "Никто не говорит «саботаж» вслух. Крыса пишет это карандашом.",
+      "tags": [
+        "sabotage"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 2,
+      "history": [
+        {
+          "recap": 9,
+          "matchId": "292810952460025",
+          "date": "29.12.2026 23:34",
+          "at": "2026-12-29T23:53:39+01:00",
+          "note": "legendary card Farhad 4 goals, 2-man squad"
+        },
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "rauf-coach-01",
+      "subject": "rauf",
+      "trait": "coach",
+      "text": "The coach gave a team talk. The team is still looking for the tactics in it.",
+      "text_ru": "Тренер провёл установку. Команда до сих пор ищет в ней тактику.",
+      "tags": [
+        "coach"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-coach-02",
+      "subject": "rauf",
+      "trait": "coach",
+      "text": "Rauf coaches from the pitch, which means nobody can blame the bench.",
+      "text_ru": "Рауф тренирует прямо с поля, так что на скамейку не свалишь.",
+      "tags": [
+        "coach"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-coach-03",
+      "subject": "rauf",
+      "trait": "coach",
+      "text": "Founder, coach, player, and occasionally the first man to the exit.",
+      "text_ru": "Основатель, тренер, игрок и иногда первый у выхода.",
+      "tags": [
+        "coach",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19",
+          "at": "2026-12-30T18:26:44+01:00"
+        }
+      ]
+    },
+    {
+      "id": "rauf-pass-01",
+      "subject": "rauf",
+      "trait": "passing hub",
+      "text": "Every attack goes through Rauf, like every parcel goes through the post office.",
+      "text_ru": "Каждая атака идёт через Рауфа, как каждая посылка через почту.",
+      "tags": [
+        "passes",
+        "assists"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-pass-02",
+      "subject": "rauf",
+      "trait": "passing hub",
+      "text": "Rauf's pass count looks like a phone bill.",
+      "text_ru": "Количество пасов Рауфа похоже на счёт за телефон.",
+      "tags": [
+        "passes"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rauf-grade-01",
+      "subject": "rauf",
+      "trait": "harsh EA rating",
+      "text": "EA grades Rauf like a teacher who lost his homework.",
+      "text_ru": "EA ставит Рауфу оценки как учитель, потерявший его домашку.",
+      "tags": [
+        "rating"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 3,
+      "history": [
+        {
+          "recap": 1,
+          "matchId": "292340603010164",
+          "date": "29.12.2026 20:36",
+          "at": "2026-12-29T22:12:34+01:00",
+          "note": "Rauf brace graded like a substitute teacher"
+        },
+        {
+          "recap": 8,
+          "matchId": "293140120300102",
+          "date": "29.12.2026 23:15",
+          "at": "2026-12-29T23:23:21+01:00",
+          "note": "shame card Rauf 4.0, clown nose"
+        },
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "toman-done-01",
+      "subject": "toman",
+      "trait": "we are so done",
+      "text": "Tomáš Toman has a weather forecast for every match, and it is always rain.",
+      "text_ru": "У Томаша Томана прогноз на каждый матч, и там всегда дождь.",
+      "tags": [
+        "done",
+        "nervous"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 2,
+        "matchId": "292228932760461",
+        "date": "29.12.2026 20:52"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 2,
+          "matchId": "292228932760461",
+          "date": "29.12.2026 20:52",
+          "at": "2026-12-29T22:12:34+01:00",
+          "note": "Tomáš didn't even need to say 'we are so done'"
+        }
+      ]
+    },
+    {
+      "id": "toman-done-02",
+      "subject": "toman",
+      "trait": "we are so done",
+      "text": "The pink dreads go pale before the kickoff whistle.",
+      "text_ru": "Розовые дреды бледнеют ещё до стартового свистка.",
+      "tags": [
+        "done",
+        "nervous"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-done-03",
+      "subject": "toman",
+      "trait": "we are so done",
+      "text": "Tomáš checks the exit signs the way other CDMs check the offside line.",
+      "text_ru": "Томаш проверяет указатели выхода так, как другие опорники проверяют линию офсайда.",
+      "tags": [
+        "done",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-done-04",
+      "subject": "toman",
+      "trait": "we are so done",
+      "text": "Optimism in this club is measured by how quiet Tomáš is.",
+      "text_ru": "Оптимизм в клубе измеряется тем, насколько молчит Томаш.",
+      "tags": [
+        "done"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "toman-slow-01",
+      "subject": "toman",
+      "trait": "slow down",
+      "text": "Tomáš asks everyone to slow down, and then he is the one sprinting to the menu.",
+      "text_ru": "Томаш просит всех сбавить темп, а потом сам несётся в меню.",
+      "tags": [
+        "slow",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-slow-02",
+      "subject": "toman",
+      "trait": "slow down",
+      "text": "Slow down, says Tomáš, usually right before everything speeds up.",
+      "text_ru": "«Помедленнее», — говорит Томаш, обычно прямо перед тем, как всё ускоряется.",
+      "tags": [
+        "slow"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-first-01",
+      "subject": "toman",
+      "trait": "first to leave",
+      "text": "Tomáš is first to the exit like a schoolboy at the last bell.",
+      "text_ru": "Томаш первый у выхода, как школьник на последний звонок.",
+      "tags": [
+        "left",
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-first-02",
+      "subject": "toman",
+      "trait": "first to leave",
+      "text": "If the rage-quit table had a season ticket, it would be in Tomáš's name.",
+      "text_ru": "Если бы у таблицы ливов был абонемент, он был бы на имя Томаша.",
+      "tags": [
+        "left",
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-first-03",
+      "subject": "toman",
+      "trait": "first to leave",
+      "text": "Tomáš leaves first and explains later. Usually never.",
+      "text_ru": "Томаш уходит первым и объясняет потом. Обычно никогда.",
+      "tags": [
+        "left",
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-cdm-01",
+      "subject": "toman",
+      "trait": "CDM",
+      "text": "A CDM's job is to stay. Tomáš treats it as a suggestion.",
+      "text_ru": "Задача опорника — оставаться. Томаш считает это рекомендацией.",
+      "tags": [
+        "cdm",
+        "left"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "toman-cdm-02",
+      "subject": "toman",
+      "trait": "CDM",
+      "text": "Tomáš wins tackles quietly, like a man who hopes nobody notices he is here.",
+      "text_ru": "Томаш тихо выигрывает отборы, как человек, который надеется, что его не заметят.",
+      "tags": [
+        "cdm",
+        "tackles"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "toman-hero-01",
+      "subject": "toman",
+      "trait": "unexpected hero",
+      "text": "The prophet of doom scored. Nobody had this on the coupon.",
+      "text_ru": "Пророк конца света забил. На это никто не ставил.",
+      "tags": [
+        "goal",
+        "hero"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24",
+          "at": "2026-12-29T22:34:16+01:00"
+        }
+      ]
+    },
+    {
+      "id": "toman-hero-02",
+      "subject": "toman",
+      "trait": "unexpected hero",
+      "text": "Tomáš played well and did not panic. Frame it.",
+      "text_ru": "Томаш сыграл хорошо и не паниковал. В рамку.",
+      "tags": [
+        "hero"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "farhad-ghost-01",
+      "subject": "farhad",
+      "trait": "ghost of the pitch",
+      "text": "Farhad is somewhere on the pitch. The radar says so, the camera disagrees.",
+      "text_ru": "Фархад где-то на поле. Радар говорит «да», камера не согласна.",
+      "tags": [
+        "ghost"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "farhad-ghost-02",
+      "subject": "farhad",
+      "trait": "ghost of the pitch",
+      "text": "The ghost drifts through defenders. Sometimes through our own.",
+      "text_ru": "Призрак проходит сквозь защитников. Иногда сквозь наших.",
+      "tags": [
+        "ghost"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "farhad-ghost-03",
+      "subject": "farhad",
+      "trait": "ghost of the pitch",
+      "text": "Number 10 appears when he is needed, and vanishes when he is marked.",
+      "text_ru": "Десятый номер появляется, когда нужен, и исчезает, когда его держат.",
+      "tags": [
+        "ghost"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "farhad-loved-01",
+      "subject": "farhad",
+      "trait": "most loved",
+      "text": "Whatever happened, Farhad is still the club's favourite. House rules.",
+      "text_ru": "Что бы ни случилось, Фархад всё равно любимчик клуба. Правила дома.",
+      "tags": [
+        "loved"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19",
+          "at": "2026-12-30T18:26:44+01:00"
+        }
+      ]
+    },
+    {
+      "id": "farhad-loved-02",
+      "subject": "farhad",
+      "trait": "most loved",
+      "text": "Roast Farhad gently: the Rat has a soft spot, and so does everyone else.",
+      "text_ru": "Над Фархадом шутим мягко: у Крысы к нему слабость, и у всех остальных тоже.",
+      "tags": [
+        "loved"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "farhad-cousin-01",
+      "subject": "farhad",
+      "trait": "Rauf's cousin",
+      "text": "Rauf's cousin plays like the family's apology for Rauf.",
+      "text_ru": "Двоюродный брат Рауфа играет как извинение семьи за Рауфа.",
+      "tags": [
+        "cousin"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 8,
+        "matchId": "293140120300102",
+        "date": "29.12.2026 23:15"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 8,
+          "matchId": "293140120300102",
+          "date": "29.12.2026 23:15",
+          "at": "2026-12-29T23:23:21+01:00",
+          "note": "shame card Rauf 4.0, clown nose"
+        }
+      ]
+    },
+    {
+      "id": "farhad-proof-01",
+      "subject": "farhad",
+      "trait": "ghost proof",
+      "text": "Farhad scored, so the ghost hunters can close the case.",
+      "text_ru": "Фархад забил, так что охотники за привидениями могут закрыть дело.",
+      "tags": [
+        "goal",
+        "ghost"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 5,
+        "matchId": "292456806010486",
+        "date": "29.12.2026 21:39"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 5,
+          "matchId": "292456806010486",
+          "date": "29.12.2026 21:39",
+          "at": "2026-12-29T22:12:34+01:00",
+          "note": "the ghost scored, proof he exists"
+        }
+      ]
+    },
+    {
+      "id": "baha-gryaz-01",
+      "subject": "baha",
+      "trait": "Gryaznulka",
+      "text": "Gryaznulka: the nickname says messy, the stats keep disagreeing.",
+      "text_ru": "Грязнулька: прозвище говорит «грязно», а статистика всё время спорит.",
+      "tags": [
+        "nickname"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "baha-gryaz-02",
+      "subject": "baha",
+      "trait": "Gryaznulka",
+      "text": "Number 36 does the dirty work in white gloves.",
+      "text_ru": "36-й номер делает грязную работу в белых перчатках.",
+      "tags": [
+        "nickname",
+        "look"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 8,
+        "matchId": "293140120300102",
+        "date": "29.12.2026 23:15"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 8,
+          "matchId": "293140120300102",
+          "date": "29.12.2026 23:15",
+          "at": "2026-12-29T23:23:21+01:00",
+          "note": "shame card Rauf 4.0, clown nose"
+        }
+      ]
+    },
+    {
+      "id": "baha-look-01",
+      "subject": "baha",
+      "trait": "sleepy ponytail",
+      "text": "Platinum ponytail, sleepy eyes, and somehow the ball ends up in the net.",
+      "text_ru": "Платиновый хвост, сонные глаза, а мяч почему-то оказывается в сетке.",
+      "tags": [
+        "look"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "baha-look-02",
+      "subject": "baha",
+      "trait": "sleepy ponytail",
+      "text": "Baha looks like he just woke up and already scored.",
+      "text_ru": "Баха выглядит так, будто только проснулся и уже забил.",
+      "tags": [
+        "look",
+        "goal"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26",
+          "at": "2026-12-30T20:38:12+01:00"
+        }
+      ]
+    },
+    {
+      "id": "baha-late-01",
+      "subject": "baha",
+      "trait": "late arrival",
+      "text": "Baha arrives late and plays like he was there all along.",
+      "text_ru": "Баха приходит поздно и играет так, будто был тут с самого начала.",
+      "tags": [
+        "late"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26",
+          "at": "2026-12-30T20:38:09+01:00",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        }
+      ]
+    },
+    {
+      "id": "baha-late-02",
+      "subject": "baha",
+      "trait": "late arrival",
+      "text": "The substitute who joins after the drama and leaves with the clean sheet of conscience.",
+      "text_ru": "Запасной, который заходит после драмы и уходит с чистой совестью.",
+      "tags": [
+        "late"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "baha-tackle-01",
+      "subject": "baha",
+      "trait": "tackles",
+      "text": "Baha's tackles are like his sleep schedule: rare but memorable.",
+      "text_ru": "Подкаты Бахи как его режим сна: редко, но запоминается.",
+      "tags": [
+        "tackles"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 10,
+        "matchId": "293170502340091",
+        "date": "30.12.2026 00:14"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 10,
+          "matchId": "293170502340091",
+          "date": "30.12.2026 00:14",
+          "at": "2026-12-30T00:23:11+01:00",
+          "note": "legendary card Baha hat-trick, 2-man squad, 4:5 loss"
+        }
+      ]
+    },
+    {
+      "id": "tima-rare-01",
+      "subject": "tima",
+      "trait": "rarely plays",
+      "text": "Tima is on the squad list the way a spare tyre is in the boot.",
+      "text_ru": "Тима в заявке, как запаска в багажнике.",
+      "tags": [
+        "rare"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "elmar-rare-01",
+      "subject": "elmar",
+      "trait": "rarely plays",
+      "text": "Elmar: club legend, mostly by absence.",
+      "text_ru": "Эльмар: легенда клуба, в основном по отсутствию.",
+      "tags": [
+        "rare"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-rq-01",
+      "subject": "club",
+      "trait": "rage-quits",
+      "text": "Zestion FC plays 90 minutes only when the opponent lets them.",
+      "text_ru": "Zestion FC играет 90 минут, только когда соперник позволяет.",
+      "tags": [
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-rq-02",
+      "subject": "club",
+      "trait": "rage-quits",
+      "text": "The quit button is the most-used set piece in the club.",
+      "text_ru": "Кнопка выхода — самый отработанный стандарт клуба.",
+      "tags": [
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-rq-03",
+      "subject": "club",
+      "trait": "rage-quits",
+      "text": "We don't lose, we disconnect from reality.",
+      "text_ru": "Мы не проигрываем, мы отключаемся от реальности.",
+      "tags": [
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19",
+          "at": "2026-12-30T18:26:44+01:00"
+        }
+      ]
+    },
+    {
+      "id": "club-rq-04",
+      "subject": "club",
+      "trait": "rage-quits",
+      "text": "Three points dropped, zero lessons learned, one Rat taking notes.",
+      "text_ru": "Минус три очка, ноль выводов, одна Крыса ведёт записи.",
+      "tags": [
+        "ragequit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-finish-01",
+      "subject": "club",
+      "trait": "finished the match",
+      "text": "We stayed until the end. Somebody write the date down.",
+      "text_ru": "Мы доиграли до конца. Кто-нибудь, запишите дату.",
+      "tags": [
+        "finished"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-finish-02",
+      "subject": "club",
+      "trait": "finished the match",
+      "text": "Full time reached with everyone still connected. Progress.",
+      "text_ru": "Финальный свисток, и все ещё в сети. Прогресс.",
+      "tags": [
+        "finished"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "use_count": 2,
+      "history": [
+        {
+          "recap": 10,
+          "matchId": "293170502340091",
+          "date": "30.12.2026 00:14",
+          "at": "2026-12-30T00:23:11+01:00",
+          "note": "legendary card Baha hat-trick, 2-man squad, 4:5 loss"
+        },
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26",
+          "at": "2026-12-30T20:38:09+01:00",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        }
+      ]
+    },
+    {
+      "id": "club-oppquit-01",
+      "subject": "club",
+      "trait": "opponent quit",
+      "text": "For once the other team found the exit first.",
+      "text_ru": "Хоть раз выход первым нашла другая команда.",
+      "tags": [
+        "oppquit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46",
+          "at": "2026-12-30T19:57:55+01:00",
+          "note": "Perfect 10 reaction, Rat voice"
+        }
+      ]
+    },
+    {
+      "id": "club-oppquit-02",
+      "subject": "club",
+      "trait": "opponent quit",
+      "text": "The opponent rage-quit. We accept the compliment and the three points.",
+      "text_ru": "Соперник ливнул. Принимаем комплимент и три очка.",
+      "tags": [
+        "oppquit"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-ref-01",
+      "subject": "club",
+      "trait": "bought referee",
+      "text": "The bought-referee index is ready whenever someone wants to blame the ref.",
+      "text_ru": "Индекс купленного судьи готов, как только кто-то захочет обвинить судью.",
+      "tags": [
+        "ref"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-cards-01",
+      "subject": "club",
+      "trait": "mustard cards",
+      "text": "Mustard cards handed out like snacks at a party nobody wanted.",
+      "text_ru": "Горчичники раздают, как закуски на вечеринке, которую никто не хотел.",
+      "tags": [
+        "yellow"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "club-form-01",
+      "subject": "club",
+      "trait": "form swings",
+      "text": "Zestion's form is a heart monitor: up, down, up, and one flat line per rage-quit.",
+      "text_ru": "Форма Zestion как кардиограмма: вверх, вниз, вверх и одна прямая линия на каждый лив.",
+      "tags": [
+        "form"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 2,
+      "history": [
+        {
+          "recap": 9,
+          "matchId": "292810952460025",
+          "date": "29.12.2026 23:34",
+          "at": "2026-12-29T23:53:39+01:00",
+          "note": "legendary card Farhad 4 goals, 2-man squad"
+        },
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "rat-stays-01",
+      "subject": "rat",
+      "trait": "the Rat stays",
+      "text": "Everyone left. The Rat stayed and counted the chairs.",
+      "text_ru": "Все ушли. Крыса осталась и пересчитала стулья.",
+      "tags": [
+        "rat"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rat-stays-02",
+      "subject": "rat",
+      "trait": "the Rat stays",
+      "text": "The Rat does not play, does not quit, and does not forget.",
+      "text_ru": "Крыса не играет, не ливает и не забывает.",
+      "tags": [
+        "rat"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19",
+          "at": "2026-12-30T18:26:44+01:00"
+        }
+      ]
+    },
+    {
+      "id": "rat-stays-03",
+      "subject": "rat",
+      "trait": "the Rat stays",
+      "text": "The Rat has the keys to the club, because everyone else dropped theirs on the way out.",
+      "text_ru": "Ключи от клуба у Крысы, потому что все остальные уронили свои на выходе.",
+      "tags": [
+        "rat"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": null,
+      "use_count": 0,
+      "history": []
+    },
+    {
+      "id": "rat-notes-01",
+      "subject": "rat",
+      "trait": "notebook",
+      "text": "The Rat's notebook has no favourites, only entries.",
+      "text_ru": "В блокноте Крысы нет любимчиков, только записи.",
+      "tags": [
+        "rat"
+      ],
+      "created": "2026-12-29T22:12:34+01:00",
+      "source": "lore seed",
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "use_count": 2,
+      "history": [
+        {
+          "recap": 9,
+          "matchId": "292810952460025",
+          "date": "29.12.2026 23:34",
+          "at": "2026-12-29T23:53:39+01:00",
+          "note": "legendary card Farhad 4 goals, 2-man squad"
+        },
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05",
+          "at": "2026-12-30T20:17:34+01:00"
+        }
+      ]
+    },
+    {
+      "id": "club-short-handed-01",
+      "subject": "club",
+      "trait": "short-handed",
+      "text": "Three men against a full squad: not a football team, a jazz trio that got lost on the way to the gig.",
+      "text_ru": "Трое против полного состава: это не футбольная команда, а джазовое трио, которое заблудилось по дороге на концерт.",
+      "tags": [
+        "shorthanded",
+        "loss"
+      ],
+      "created": "2026-12-29T22:34:16+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24",
+          "at": "2026-12-29T22:34:16+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "farhad-ghost-of-the-pitch-01",
+      "subject": "farhad",
+      "trait": "ghost of the pitch",
+      "text": "Farhad touched the ball once, completed one pass, 100% accuracy, then returned to the spirit world.",
+      "text_ru": "Фархад коснулся мяча один раз, отдал один пас, 100% точности, и вернулся в мир духов.",
+      "tags": [
+        "ghost"
+      ],
+      "created": "2026-12-29T22:34:16+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24",
+          "at": "2026-12-29T22:34:16+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "pessi-holds-the-ball-01",
+      "subject": "pessi",
+      "trait": "holds the ball",
+      "text": "The grey cap has seen a lot of fucking football, apparently mostly from the front. He finally discovered that passing to a teammate can produce a goal. Hang up a little plaque in the dressing room.",
+      "text_ru": "Наконец-то Песси открыл, что пас партнёру может закончиться голом. Повесьте памятную табличку в раздевалке.",
+      "tags": [],
+      "created": "2026-12-30T18:25:38+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 11,
+        "matchId": "294776890040119",
+        "date": "30.12.2026 17:38"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 11,
+          "matchId": "294776890040119",
+          "date": "30.12.2026 17:38",
+          "at": "2026-12-30T18:25:38+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "rauf-passing-hub-01",
+      "subject": "rauf",
+      "trait": "passing hub",
+      "text": "Like a waiter who carried plates to every table and forgot to bring anyone dessert.",
+      "text_ru": "Как официант, который разнёс тарелки по всем столам и забыл про десерт.",
+      "tags": [],
+      "created": "2026-12-30T18:25:38+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 11,
+        "matchId": "294776890040119",
+        "date": "30.12.2026 17:38"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 11,
+          "matchId": "294776890040119",
+          "date": "30.12.2026 17:38",
+          "at": "2026-12-30T18:25:38+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "farhad-most-loved-01",
+      "subject": "farhad",
+      "trait": "most loved",
+      "text": "Farhad scored both goals against Anemerim. I'm keeping him.",
+      "text_ru": "Фархад забил оба гола против Anemerim. Этого оставляем.",
+      "tags": [],
+      "created": "2026-12-30T18:25:42+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 11,
+        "matchId": "294776890040119",
+        "date": "30.12.2026 17:38"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 11,
+          "matchId": "294776890040119",
+          "date": "30.12.2026 17:38",
+          "at": "2026-12-30T18:25:42+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "club-open-defence-cheese-01",
+      "subject": "club",
+      "trait": "open defence cheese",
+      "text": "Our defence left the front door wide open with a sign saying come in, help yourself to the cheese.",
+      "text_ru": "Оборона оставила входную дверь нараспашку с табличкой «заходите, угощайтесь сыром».",
+      "tags": [],
+      "created": "2026-12-30T18:25:42+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 12,
+        "matchId": "294920693260050",
+        "date": "30.12.2026 18:00"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 12,
+          "matchId": "294920693260050",
+          "date": "30.12.2026 18:00",
+          "at": "2026-12-30T18:25:42+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "rauf-changing-surnames-01",
+      "subject": "rauf",
+      "trait": "changing surnames",
+      "text": "You founded this club. Next time you want to disappear, change your surname first, like a professional.",
+      "text_ru": "Тренер, ты же основал этот клуб: в следующий раз, если захочешь исчезнуть, сначала смени фамилию, как профессионал.",
+      "tags": [],
+      "created": "2026-12-30T18:25:42+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 12,
+        "matchId": "294920693260050",
+        "date": "30.12.2026 18:00"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 12,
+          "matchId": "294920693260050",
+          "date": "30.12.2026 18:00",
+          "at": "2026-12-30T18:25:42+01:00",
+          "note": "added and used"
+        }
+      ]
+    },
+    {
+      "id": "rat-dressing-room-witness-01",
+      "subject": "rat",
+      "trait": "dressing room witness",
+      "text": "I'll still be here when you're back, guarding the dressing room and pretending I didn't see anything. I did.",
+      "text_ru": "Когда вернёшься, я всё ещё буду сторожить раздевалку и делать вид, что ничего не видел. Всё я видел.",
+      "tags": [],
+      "created": "2026-12-30T18:25:42+01:00",
+      "source": "added",
+      "last_used": {
+        "recap": 12,
+        "matchId": "294920693260050",
+        "date": "30.12.2026 18:00"
+      },
+      "use_count": 1,
+      "history": [
+        {
+          "recap": 12,
+          "matchId": "294920693260050",
+          "date": "30.12.2026 18:00",
+          "at": "2026-12-30T18:25:42+01:00",
+          "note": "added and used"
+        }
+      ]
+    }
+  ],
+  "recaps": [
+    {
+      "n": 1,
+      "matchId": "292340603010164",
+      "date": "29.12.2026 20:36",
+      "opponent": "GIrthMasters",
+      "score": "3:3",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [
+        "rauf-grade-01"
+      ],
+      "trait_uses": [
+        {
+          "subject": "pessi",
+          "trait": "clean discipline",
+          "note": "Pessi no red, 'writing it in ink'"
+        },
+        {
+          "subject": "baha",
+          "trait": "late arrival",
+          "note": "Baha joined late, 5/5 passes"
+        }
+      ],
+      "phrases": [
+        "writing it in ink",
+        "substitute teacher"
+      ],
+      "label": "GIrthMasters 3:3",
+      "seeded": true
+    },
+    {
+      "n": 2,
+      "matchId": "292228932760461",
+      "date": "29.12.2026 20:52",
+      "opponent": "Spilmestemartin",
+      "score": "0:4",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [
+        "toman-done-01"
+      ],
+      "trait_uses": [
+        {
+          "subject": "club",
+          "trait": "rage-quits",
+          "note": "four players, one decision"
+        },
+        {
+          "subject": "rauf",
+          "trait": "harsh EA rating",
+          "note": "Rauf 5.9 and zero shots"
+        },
+        {
+          "subject": "toman",
+          "trait": "slow down",
+          "note": "owner complaint: 'slow down' repeated every match"
+        }
+      ],
+      "phrases": [
+        "we are so done",
+        "four players, one decision",
+        "didn't even need to say"
+      ],
+      "label": "Spilmestemartin 0:4 (we quit)",
+      "seeded": true
+    },
+    {
+      "n": 3,
+      "matchId": "292406648440230",
+      "date": "29.12.2026 20:59",
+      "opponent": "Destroyers",
+      "score": "3:0",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [
+        "rauf-name-02"
+      ],
+      "trait_uses": [
+        {
+          "subject": "club",
+          "trait": "opponent quit",
+          "note": "so that's how the other half lives"
+        }
+      ],
+      "phrases": [
+        "same coach",
+        "new surname",
+        "how the other half lives"
+      ],
+      "label": "Destroyers 3:0 (opponent quit)",
+      "seeded": true
+    },
+    {
+      "n": 4,
+      "matchId": "292390786290224",
+      "date": "29.12.2026 21:17",
+      "opponent": "BøsseBos Army",
+      "score": "1:4",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [],
+      "trait_uses": [
+        {
+          "subject": "toman",
+          "trait": "we are so done",
+          "note": "the man who usually announces 'we are so done' scored"
+        },
+        {
+          "subject": "club",
+          "trait": "finished the match",
+          "note": "put that on a plaque somewhere, maybe face down"
+        },
+        {
+          "subject": "farhad",
+          "trait": "most loved",
+          "note": "Farhad voted the face of the funeral; sorry ghost, we still love you"
+        },
+        {
+          "subject": "toman",
+          "trait": "slow down",
+          "note": "owner complaint: 'slow down' repeated every match"
+        }
+      ],
+      "phrases": [
+        "we are so done",
+        "plaque",
+        "face down",
+        "face of the funeral",
+        "sorry ghost",
+        "we still love you",
+        "the ghost fades"
+      ],
+      "label": "BøsseBos Army 1:4",
+      "seeded": true
+    },
+    {
+      "n": 5,
+      "matchId": "292456806010486",
+      "date": "29.12.2026 21:39",
+      "opponent": "Haltungsverbot",
+      "score": "3:0",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [
+        "farhad-proof-01"
+      ],
+      "trait_uses": [
+        {
+          "subject": "club",
+          "trait": "opponent quit",
+          "note": "evil twin: rating 1463 vs our 1462"
+        },
+        {
+          "subject": "pessi",
+          "trait": "clean discipline",
+          "note": "check that grey cap for a hidden camera"
+        }
+      ],
+      "phrases": [
+        "evil twin",
+        "hidden camera",
+        "proof he exists",
+        "the ball belongs to him"
+      ],
+      "label": "Haltungsverbot 3:0 (opponent quit)",
+      "seeded": true
+    },
+    {
+      "n": 6,
+      "matchId": "292572637310153",
+      "date": "29.12.2026 22:01",
+      "opponent": "FC Tirken",
+      "score": "4:2",
+      "recorded_at": "2026-12-29T22:12:34+01:00",
+      "gags": [],
+      "trait_uses": [
+        {
+          "subject": "baha",
+          "trait": "sleepy ponytail",
+          "note": "card subtitle 'Still looks half asleep.'"
+        }
+      ],
+      "phrases": [
+        "still looks half asleep",
+        "unstoppable tonight"
+      ],
+      "label": "FC Tirken 4:2 (result card only; recap text not archived)",
+      "seeded": true
+    },
+    {
+      "n": 7,
+      "matchId": "292722507320500",
+      "date": "29.12.2026 22:24",
+      "opponent": "Pandikspor FK",
+      "score": "3:4",
+      "recorded_at": "2026-12-29T22:34:16+01:00",
+      "gags": [
+        "toman-hero-01",
+        "pessi-long-02",
+        "club-short-handed-01",
+        "farhad-ghost-of-the-pitch-01"
+      ],
+      "trait_uses": [],
+      "phrases": [
+        "Doom prophet scores twice",
+        "Three men, one ghost, seven goals, zero points"
+      ]
+    },
+    {
+      "n": 8,
+      "matchId": "293140120300102",
+      "date": "29.12.2026 23:15",
+      "opponent": "FC Smrádek",
+      "score": "2:4",
+      "recorded_at": "2026-12-29T23:23:21+01:00",
+      "gags": [
+        "rauf-grade-01",
+        "farhad-cousin-01",
+        "baha-gryaz-02"
+      ],
+      "trait_uses": [],
+      "phrases": [
+        "I'm a rat, I've eaten things rated higher than 4.0",
+        "most accurate man on the pitch, accurately passing to the crime scene"
+      ]
+    },
+    {
+      "n": 9,
+      "matchId": "292810952460025",
+      "date": "29.12.2026 23:34",
+      "opponent": "NongPraduFC",
+      "score": "5:3",
+      "recorded_at": "2026-12-29T23:53:39+01:00",
+      "gags": [
+        "rauf-sab-03",
+        "rat-notes-01",
+        "club-form-01"
+      ],
+      "trait_uses": [
+        {
+          "subject": "farhad",
+          "trait": "four goals",
+          "note": "legendary card Farhad 4 goals, 2-man squad"
+        }
+      ],
+      "phrases": [
+        "two men against eleven, a duet not a team",
+        "Ballon d'Rat changes hands inside the family"
+      ]
+    },
+    {
+      "n": 10,
+      "matchId": "293170502340091",
+      "date": "30.12.2026 00:14",
+      "opponent": "Harranspor",
+      "score": "4:5",
+      "recorded_at": "2026-12-30T00:23:11+01:00",
+      "gags": [
+        "club-finish-02",
+        "baha-tackle-01"
+      ],
+      "trait_uses": [
+        {
+          "subject": "baha",
+          "trait": "hat-trick",
+          "note": "legendary card Baha hat-trick, 2-man squad, 4:5 loss"
+        }
+      ],
+      "phrases": [
+        "hat-trick and a defeat, the most Zestion sentence ever written",
+        "Farhad's assists, Baha's goals, nobody's defending"
+      ]
+    },
+    {
+      "n": 11,
+      "matchId": "294776890040119",
+      "date": "30.12.2026 17:38",
+      "opponent": "Anemerim",
+      "score": "2:5",
+      "recorded_at": "2026-12-30T18:25:38+01:00",
+      "gags": [
+        "pessi-holds-the-ball-01",
+        "rauf-passing-hub-01",
+        "farhad-most-loved-01"
+      ],
+      "trait_uses": [],
+      "phrases": []
+    },
+    {
+      "n": 12,
+      "matchId": "294920693260050",
+      "date": "30.12.2026 18:00",
+      "opponent": "Les Brodz",
+      "score": "3:7",
+      "recorded_at": "2026-12-30T18:25:42+01:00",
+      "gags": [
+        "club-open-defence-cheese-01",
+        "rauf-changing-surnames-01",
+        "rat-dressing-room-witness-01"
+      ],
+      "trait_uses": [],
+      "phrases": []
+    },
+    {
+      "n": 13,
+      "matchId": "295042628920363",
+      "date": "30.12.2026 18:19",
+      "opponent": "SG NORDKONDOR",
+      "score": "1:6",
+      "recorded_at": "2026-12-30T18:26:44+01:00",
+      "gags": [
+        "rauf-coach-03",
+        "club-rq-03",
+        "pessi-nored-01",
+        "farhad-loved-01",
+        "rat-stays-02"
+      ],
+      "trait_uses": [],
+      "phrases": [
+        "That was the whole highlight reel",
+        "carrying this club on his translucent back",
+        "who wisely wasn't on the pitch",
+        "walked off with a perfect EA rating"
+      ]
+    },
+    {
+      "n": 14,
+      "matchId": "295326623580470",
+      "date": "30.12.2026 19:46",
+      "opponent": "Fc SCHERLI",
+      "score": "5:0",
+      "recorded_at": "2026-12-30T19:57:55+01:00",
+      "gags": [
+        "pessi-long-01",
+        "pessi-red-04",
+        "pessi-red-02",
+        "rauf-grade-01",
+        "toman-hero-02",
+        "club-oppquit-01"
+      ],
+      "trait_uses": [],
+      "phrases": [
+        "Hang the bunting before he notices",
+        "teacher who lost his homework",
+        "found the exit first"
+      ]
+    },
+    {
+      "n": 15,
+      "matchId": "295480398140059",
+      "date": "30.12.2026 20:05",
+      "opponent": "Emekli Spor",
+      "score": "1:4",
+      "recorded_at": "2026-12-30T20:17:34+01:00",
+      "gags": [
+        "rauf-sab-03",
+        "pessi-look-01",
+        "toman-cdm-02",
+        "toman-done-04",
+        "club-form-01",
+        "rat-notes-01"
+      ],
+      "trait_uses": [],
+      "phrases": [
+        "everywhere except in front of our own goal",
+        "only one side brought a back line",
+        "IN LOVING MEMORY OF OUR DEFENSE"
+      ]
+    },
+    {
+      "n": 16,
+      "matchId": "295352713350319",
+      "date": "30.12.2026 20:26",
+      "opponent": "FantaCalcio",
+      "score": "5:4",
+      "recorded_at": "2026-12-30T20:38:09+01:00",
+      "gags": [
+        "baha-late-01",
+        "club-finish-02",
+        "baha-look-02"
+      ],
+      "trait_uses": [
+        {
+          "subject": "pessi",
+          "trait": "shot efficiency",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "rauf",
+          "trait": "tackle volume",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "rauf",
+          "trait": "harsh EA rating",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "toman",
+          "trait": "first to leave",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "farhad",
+          "trait": "ghost",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "baha",
+          "trait": "sleepy ponytail",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "baha",
+          "trait": "white gloves",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        },
+        {
+          "subject": "rat",
+          "trait": "party hat",
+          "note": "FantaCalcio 5:4 win, legendary Pessi card"
+        }
+      ],
+      "phrases": [
+        "The card printer had to change to gold ink",
+        "knocking on every door in the street",
+        "He demands a recount",
+        "The Rat put away the black tie and took out the party hat"
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "writing it in ink",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 1,
+        "matchId": "292340603010164",
+        "date": "29.12.2026 20:36"
+      },
+      "history": [
+        {
+          "recap": 1,
+          "matchId": "292340603010164",
+          "date": "29.12.2026 20:36"
+        }
+      ]
+    },
+    {
+      "phrase": "substitute teacher",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 1,
+        "matchId": "292340603010164",
+        "date": "29.12.2026 20:36"
+      },
+      "history": [
+        {
+          "recap": 1,
+          "matchId": "292340603010164",
+          "date": "29.12.2026 20:36"
+        }
+      ]
+    },
+    {
+      "phrase": "we are so done",
+      "subject": null,
+      "use_count": 2,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 2,
+          "matchId": "292228932760461",
+          "date": "29.12.2026 20:52"
+        },
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ],
+      "note": "owner complaint: repeated every match"
+    },
+    {
+      "phrase": "four players, one decision",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 2,
+        "matchId": "292228932760461",
+        "date": "29.12.2026 20:52"
+      },
+      "history": [
+        {
+          "recap": 2,
+          "matchId": "292228932760461",
+          "date": "29.12.2026 20:52"
+        }
+      ]
+    },
+    {
+      "phrase": "didn't even need to say",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 2,
+        "matchId": "292228932760461",
+        "date": "29.12.2026 20:52"
+      },
+      "history": [
+        {
+          "recap": 2,
+          "matchId": "292228932760461",
+          "date": "29.12.2026 20:52"
+        }
+      ]
+    },
+    {
+      "phrase": "same coach",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 3,
+        "matchId": "292406648440230",
+        "date": "29.12.2026 20:59"
+      },
+      "history": [
+        {
+          "recap": 3,
+          "matchId": "292406648440230",
+          "date": "29.12.2026 20:59"
+        }
+      ]
+    },
+    {
+      "phrase": "new surname",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 3,
+        "matchId": "292406648440230",
+        "date": "29.12.2026 20:59"
+      },
+      "history": [
+        {
+          "recap": 3,
+          "matchId": "292406648440230",
+          "date": "29.12.2026 20:59"
+        }
+      ]
+    },
+    {
+      "phrase": "how the other half lives",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 3,
+        "matchId": "292406648440230",
+        "date": "29.12.2026 20:59"
+      },
+      "history": [
+        {
+          "recap": 3,
+          "matchId": "292406648440230",
+          "date": "29.12.2026 20:59"
+        }
+      ]
+    },
+    {
+      "phrase": "plaque",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "face down",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "face of the funeral",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "sorry ghost",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "we still love you",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "the ghost fades",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 4,
+        "matchId": "292390786290224",
+        "date": "29.12.2026 21:17"
+      },
+      "history": [
+        {
+          "recap": 4,
+          "matchId": "292390786290224",
+          "date": "29.12.2026 21:17"
+        }
+      ]
+    },
+    {
+      "phrase": "evil twin",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 5,
+        "matchId": "292456806010486",
+        "date": "29.12.2026 21:39"
+      },
+      "history": [
+        {
+          "recap": 5,
+          "matchId": "292456806010486",
+          "date": "29.12.2026 21:39"
+        }
+      ]
+    },
+    {
+      "phrase": "hidden camera",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 5,
+        "matchId": "292456806010486",
+        "date": "29.12.2026 21:39"
+      },
+      "history": [
+        {
+          "recap": 5,
+          "matchId": "292456806010486",
+          "date": "29.12.2026 21:39"
+        }
+      ]
+    },
+    {
+      "phrase": "proof he exists",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 5,
+        "matchId": "292456806010486",
+        "date": "29.12.2026 21:39"
+      },
+      "history": [
+        {
+          "recap": 5,
+          "matchId": "292456806010486",
+          "date": "29.12.2026 21:39"
+        }
+      ]
+    },
+    {
+      "phrase": "the ball belongs to him",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 5,
+        "matchId": "292456806010486",
+        "date": "29.12.2026 21:39"
+      },
+      "history": [
+        {
+          "recap": 5,
+          "matchId": "292456806010486",
+          "date": "29.12.2026 21:39"
+        }
+      ]
+    },
+    {
+      "phrase": "still looks half asleep",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 6,
+        "matchId": "292572637310153",
+        "date": "29.12.2026 22:01"
+      },
+      "history": [
+        {
+          "recap": 6,
+          "matchId": "292572637310153",
+          "date": "29.12.2026 22:01"
+        }
+      ]
+    },
+    {
+      "phrase": "unstoppable tonight",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 6,
+        "matchId": "292572637310153",
+        "date": "29.12.2026 22:01"
+      },
+      "history": [
+        {
+          "recap": 6,
+          "matchId": "292572637310153",
+          "date": "29.12.2026 22:01"
+        }
+      ]
+    },
+    {
+      "phrase": "slow down",
+      "subject": "toman",
+      "note": "owner complaint: repeated every match",
+      "use_count": 0,
+      "last_used": null,
+      "history": [],
+      "cooldown_from_start": true
+    },
+    {
+      "phrase": "we are so back",
+      "subject": "club",
+      "note": "generic; avoid unless earned",
+      "use_count": 0,
+      "last_used": null,
+      "history": [],
+      "cooldown_from_start": true
+    },
+    {
+      "phrase": "the Rat stayed",
+      "subject": "rat",
+      "note": "signature sign-off; vary the wording",
+      "use_count": 0,
+      "last_used": null,
+      "history": [],
+      "cooldown_from_start": true
+    },
+    {
+      "phrase": "крыса осталась",
+      "subject": "rat",
+      "note": "signature sign-off (RU); vary the wording",
+      "use_count": 0,
+      "last_used": null,
+      "history": [],
+      "cooldown_from_start": true
+    },
+    {
+      "phrase": "Doom prophet scores twice",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24"
+        }
+      ]
+    },
+    {
+      "phrase": "Three men, one ghost, seven goals, zero points",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 7,
+        "matchId": "292722507320500",
+        "date": "29.12.2026 22:24"
+      },
+      "history": [
+        {
+          "recap": 7,
+          "matchId": "292722507320500",
+          "date": "29.12.2026 22:24"
+        }
+      ]
+    },
+    {
+      "phrase": "I'm a rat, I've eaten things rated higher than 4.0",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 8,
+        "matchId": "293140120300102",
+        "date": "29.12.2026 23:15"
+      },
+      "history": [
+        {
+          "recap": 8,
+          "matchId": "293140120300102",
+          "date": "29.12.2026 23:15"
+        }
+      ]
+    },
+    {
+      "phrase": "most accurate man on the pitch, accurately passing to the crime scene",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 8,
+        "matchId": "293140120300102",
+        "date": "29.12.2026 23:15"
+      },
+      "history": [
+        {
+          "recap": 8,
+          "matchId": "293140120300102",
+          "date": "29.12.2026 23:15"
+        }
+      ]
+    },
+    {
+      "phrase": "two men against eleven, a duet not a team",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 9,
+        "matchId": "292810952460025",
+        "date": "29.12.2026 23:34"
+      },
+      "history": [
+        {
+          "recap": 9,
+          "matchId": "292810952460025",
+          "date": "29.12.2026 23:34"
+        }
+      ]
+    },
+    {
+      "phrase": "Ballon d'Rat changes hands inside the family",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 9,
+        "matchId": "292810952460025",
+        "date": "29.12.2026 23:34"
+      },
+      "history": [
+        {
+          "recap": 9,
+          "matchId": "292810952460025",
+          "date": "29.12.2026 23:34"
+        }
+      ]
+    },
+    {
+      "phrase": "hat-trick and a defeat, the most Zestion sentence ever written",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 10,
+        "matchId": "293170502340091",
+        "date": "30.12.2026 00:14"
+      },
+      "history": [
+        {
+          "recap": 10,
+          "matchId": "293170502340091",
+          "date": "30.12.2026 00:14"
+        }
+      ]
+    },
+    {
+      "phrase": "Farhad's assists, Baha's goals, nobody's defending",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 10,
+        "matchId": "293170502340091",
+        "date": "30.12.2026 00:14"
+      },
+      "history": [
+        {
+          "recap": 10,
+          "matchId": "293170502340091",
+          "date": "30.12.2026 00:14"
+        }
+      ]
+    },
+    {
+      "phrase": "That was the whole highlight reel",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19"
+        }
+      ]
+    },
+    {
+      "phrase": "carrying this club on his translucent back",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19"
+        }
+      ]
+    },
+    {
+      "phrase": "who wisely wasn't on the pitch",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19"
+        }
+      ]
+    },
+    {
+      "phrase": "walked off with a perfect EA rating",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 13,
+        "matchId": "295042628920363",
+        "date": "30.12.2026 18:19"
+      },
+      "history": [
+        {
+          "recap": 13,
+          "matchId": "295042628920363",
+          "date": "30.12.2026 18:19"
+        }
+      ]
+    },
+    {
+      "phrase": "Hang the bunting before he notices",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46"
+        }
+      ]
+    },
+    {
+      "phrase": "teacher who lost his homework",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46"
+        }
+      ]
+    },
+    {
+      "phrase": "found the exit first",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 14,
+        "matchId": "295326623580470",
+        "date": "30.12.2026 19:46"
+      },
+      "history": [
+        {
+          "recap": 14,
+          "matchId": "295326623580470",
+          "date": "30.12.2026 19:46"
+        }
+      ]
+    },
+    {
+      "phrase": "everywhere except in front of our own goal",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05"
+        }
+      ]
+    },
+    {
+      "phrase": "only one side brought a back line",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05"
+        }
+      ]
+    },
+    {
+      "phrase": "IN LOVING MEMORY OF OUR DEFENSE",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 15,
+        "matchId": "295480398140059",
+        "date": "30.12.2026 20:05"
+      },
+      "history": [
+        {
+          "recap": 15,
+          "matchId": "295480398140059",
+          "date": "30.12.2026 20:05"
+        }
+      ]
+    },
+    {
+      "phrase": "The card printer had to change to gold ink",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26"
+        }
+      ]
+    },
+    {
+      "phrase": "knocking on every door in the street",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26"
+        }
+      ]
+    },
+    {
+      "phrase": "He demands a recount",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26"
+        }
+      ]
+    },
+    {
+      "phrase": "The Rat put away the black tie and took out the party hat",
+      "subject": null,
+      "use_count": 1,
+      "last_used": {
+        "recap": 16,
+        "matchId": "295352713350319",
+        "date": "30.12.2026 20:26"
+      },
+      "history": [
+        {
+          "recap": 16,
+          "matchId": "295352713350319",
+          "date": "30.12.2026 20:26"
+        }
+      ]
+    }
+  ]
+}

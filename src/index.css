@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --color-navy: #070b14;
+  --color-panel: #10182a;
+  --color-cyan: #3ee0ff;
+  --color-gold: #e8c36a;
+  --color-win: #3dd68c;
+  --color-loss: #ff5d6c;
+  --color-draw: #9aa6b8;
+  --color-ink: #eef3fb;
+  --color-mute: #9aabc2;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  min-height: 100%;
+  margin: 0;
+  background: #070b14;
+  color: #eef3fb;
+  font-family: var(--font-sans);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(62, 224, 255, 0.12), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(232, 195, 106, 0.1), transparent 50%),
+    #070b14;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.font-display { font-family: var(--font-display); }
+
+.glass {
+  background: linear-gradient(180deg, rgba(22, 32, 54, 0.88), rgba(12, 18, 32, 0.78));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+}
+
+.glow-cyan { box-shadow: 0 0 24px rgba(62, 224, 255, 0.18); }
+.glow-gold { box-shadow: 0 0 28px rgba(232, 195, 106, 0.22); }
+
+.tab-enter {
+  animation: rise 280ms ease;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 48%, transparent 62%);
+  pointer-events: none;
+}
+
+.rat-report p + p,
+.rat-report ul {
+  margin-top: 0.75rem;
+}
+.rat-report strong {
+  color: #eef3fb;
+  font-weight: 600;
+}
+.rat-report code {
+  font-size: 0.85em;
+  color: #3ee0ff;
+}
+
+.safe-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .safe-bottom { padding-bottom: 2rem; }
+}
+
+.recharts-cartesian-axis-tick text,
+.recharts-legend-item-text {
+  fill: #9aabc2 !important;
+  font-size: 11px;
+}

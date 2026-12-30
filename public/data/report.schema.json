@@ -1,0 +1,605 @@
+{
+ "generated_at": "str: ISO 8601 regeneration time, Europe/Prague",
+ "club_id": "str",
+ "archive": {
+  "matches": "int",
+  "wins": "int",
+  "draws": "int",
+  "losses": "int",
+  "dnf_losses": "int",
+  "dnf_wins": "int",
+  "goals_for_completed": "int",
+  "goals_against_completed": "int",
+  "dnf_actual_goals_for": "int",
+  "dnf_actual_goals_against": "int",
+  "our_dnf_actual_goals_for": "int",
+  "our_dnf_actual_goals_against": "int",
+  "opp_dnf_actual_goals_for": "int",
+  "opp_dnf_actual_goals_against": "int",
+  "goals_for_total": "int",
+  "goals_against_total": "int"
+ },
+ "goal_reconciliation": {
+  "club_goals_for": "int",
+  "club_goals_against": "int",
+  "attributed_player_goals": "int",
+  "unattributed_goals": "int",
+  "excess_player_goals": "int",
+  "matches": [
+   {
+    "matchId": "...",
+    "opponent": "...",
+    "result": "...",
+    "score": "...",
+    "club_goals": "...",
+    "player_goals": "...",
+    "difference": "...",
+    "status": "...",
+    "recovered_players": "...",
+    "override_players": "...",
+    "explanation": "..."
+   }
+  ]
+ },
+ "stats_definitions": {
+  "matches_played": "str",
+  "avg_rating": "str",
+  "recovered": "str",
+  "club_goals": "str"
+ },
+ "overrides_count": "int",
+ "full_match_seconds": "int",
+ "full_match_seconds_observed": [
+  "int"
+ ],
+ "season": {
+  "all_archived": {
+   "matches": "...",
+   "wins": "...",
+   "draws": "...",
+   "losses": "...",
+   "dnf_losses": "...",
+   "dnf_wins": "...",
+   "goals_for_completed": "...",
+   "goals_against_completed": "...",
+   "dnf_actual_goals_for": "...",
+   "dnf_actual_goals_against": "...",
+   "our_dnf_actual_goals_for": "...",
+   "our_dnf_actual_goals_against": "...",
+   "opp_dnf_actual_goals_for": "...",
+   "opp_dnf_actual_goals_against": "...",
+   "goals_for_total": "...",
+   "goals_against_total": "..."
+  },
+  "by_type": {
+   "league": "..."
+  },
+  "last_10_any": {
+   "matches": "...",
+   "wins": "...",
+   "draws": "...",
+   "losses": "...",
+   "dnf_losses": "...",
+   "dnf_wins": "...",
+   "goals_for_completed": "...",
+   "goals_against_completed": "...",
+   "dnf_actual_goals_for": "...",
+   "dnf_actual_goals_against": "...",
+   "our_dnf_actual_goals_for": "...",
+   "our_dnf_actual_goals_against": "...",
+   "opp_dnf_actual_goals_for": "...",
+   "opp_dnf_actual_goals_against": "...",
+   "goals_for_total": "...",
+   "goals_against_total": "..."
+  },
+  "last_10_completed": {
+   "matches": "...",
+   "wins": "...",
+   "draws": "...",
+   "losses": "...",
+   "dnf_losses": "...",
+   "dnf_wins": "...",
+   "goals_for_completed": "...",
+   "goals_against_completed": "...",
+   "dnf_actual_goals_for": "...",
+   "dnf_actual_goals_against": "...",
+   "our_dnf_actual_goals_for": "...",
+   "our_dnf_actual_goals_against": "...",
+   "opp_dnf_actual_goals_for": "...",
+   "opp_dnf_actual_goals_against": "...",
+   "goals_for_total": "...",
+   "goals_against_total": "..."
+  },
+  "last_10_completed_form": "str",
+  "last_10_completed_list": [
+   {
+    "matchId": "...",
+    "date": "...",
+    "type": "...",
+    "opponent": "...",
+    "kind": "...",
+    "score": "...",
+    "actual_score": "..."
+   }
+  ],
+  "dnf_total": {
+   "matches": "...",
+   "wins": "...",
+   "draws": "...",
+   "losses": "...",
+   "dnf_losses": "...",
+   "dnf_wins": "...",
+   "goals_for_completed": "...",
+   "goals_against_completed": "...",
+   "dnf_actual_goals_for": "...",
+   "dnf_actual_goals_against": "...",
+   "our_dnf_actual_goals_for": "...",
+   "our_dnf_actual_goals_against": "...",
+   "opp_dnf_actual_goals_for": "...",
+   "opp_dnf_actual_goals_against": "...",
+   "goals_for_total": "...",
+   "goals_against_total": "..."
+  },
+  "dnf_list": [
+   {
+    "matchId": "...",
+    "date": "...",
+    "type": "...",
+    "opponent": "...",
+    "kind": "...",
+    "score": "...",
+    "actual_score": "..."
+   }
+  ]
+ },
+ "players_all": [
+  {
+   "gamertag": "...",
+   "name": "...",
+   "matches": "...",
+   "matches_played": "...",
+   "games": "...",
+   "completed_games": "...",
+   "dnf_games": "...",
+   "rating_games": "...",
+   "data_status": "...",
+   "recovered_games": "...",
+   "override_games": "...",
+   "goals": "...",
+   "assists": "...",
+   "avg_rating": "...",
+   "passes_made": "...",
+   "pass_attempts": "...",
+   "pass_pct": "...",
+   "shots": "...",
+   "shot_conversion_pct": "...",
+   "tackles_made": "...",
+   "tackle_attempts": "...",
+   "tackle_pct": "...",
+   "red_cards": "...",
+   "motm": "..."
+  }
+ ],
+ "players_completed": [
+  {
+   "gamertag": "...",
+   "name": "...",
+   "matches": "...",
+   "matches_played": "...",
+   "games": "...",
+   "completed_games": "...",
+   "dnf_games": "...",
+   "rating_games": "...",
+   "data_status": "...",
+   "recovered_games": "...",
+   "override_games": "...",
+   "goals": "...",
+   "assists": "...",
+   "avg_rating": "...",
+   "passes_made": "...",
+   "pass_attempts": "...",
+   "pass_pct": "...",
+   "shots": "...",
+   "shot_conversion_pct": "...",
+   "tackles_made": "...",
+   "tackle_attempts": "...",
+   "tackle_pct": "...",
+   "red_cards": "...",
+   "motm": "..."
+  }
+ ],
+ "rage_quits": {
+  "dnf_losses": "int",
+  "points_thrown_away": "int",
+  "dnf_wins_opponent_quit": "int",
+  "bought_ref_index": "int",
+  "reasons_recorded": "int",
+  "reasons": {
+   "-": "..."
+  },
+  "matches": [
+   {
+    "matchId": "...",
+    "timestamp": "...",
+    "date": "...",
+    "match_type": "...",
+    "opponent": "...",
+    "ea_score": "...",
+    "actual_score": "...",
+    "actual_score_source": "...",
+    "quit_reason": "...",
+    "bought_ref": "...",
+    "end_seconds": "...",
+    "end_minute": "...",
+    "end_share_of_full_match_pct": "...",
+    "first_leavers": "...",
+    "first_leaver_names": "...",
+    "all_left_together": "...",
+    "first_leaver_minute": "...",
+    "not_played": "...",
+    "leave_order": "...",
+    "recovered_players": "...",
+    "api_kept_players": "..."
+   }
+  ],
+  "per_player": [
+   {
+    "gamertag": "...",
+    "name": "...",
+    "dnf_squad_matches": "...",
+    "dnf_matches": "...",
+    "left_first": "...",
+    "did_not_play": "..."
+   }
+  ]
+ },
+ "opponents": {
+  "threshold": "int",
+  "threshold_note": "str",
+  "our_skill_rating_latest": "int",
+  "our_snapshot_latest_at": "str",
+  "snapshots_available": {
+   "1655042": "...",
+   "102983": "...",
+   "1477438": "...",
+   "1837845": "...",
+   "1884571": "...",
+   "2101289": "...",
+   "2191665": "...",
+   "2982001": "...",
+   "57534": "...",
+   "65320": "...",
+   "716158": "...",
+   "94063": "...",
+   "18512": "...",
+   "2519214": "...",
+   "849114": "...",
+   "2913025": "...",
+   "100200": "...",
+   "1858235": "...",
+   "2990082": "...",
+   "1174444": "...",
+   "2730194": "..."
+  },
+  "approximate_matches": "int",
+  "division_note": "str",
+  "distribution": {
+   "matches_rated": "...",
+   "matches_unrated": "...",
+   "stronger": "...",
+   "similar": "...",
+   "weaker": "...",
+   "opponent_rated_higher": "...",
+   "opponent_rated_lower": "...",
+   "opponent_rating_min": "...",
+   "opponent_rating_max": "...",
+   "opponent_rating_median": "...",
+   "opponent_rating_mean": "...",
+   "gap_median": "...",
+   "gap_mean": "...",
+   "gap_min": "...",
+   "gap_max": "..."
+  },
+  "bands": {
+   "stronger": "...",
+   "similar": "...",
+   "weaker": "..."
+  },
+  "rage_quit_clustering": {
+   "quit_rate_vs_stronger_pct": "...",
+   "quits_vs_stronger": "...",
+   "matches_vs_stronger": "...",
+   "quits_vs_similar_or_weaker": "...",
+   "matches_vs_similar_or_weaker": "...",
+   "quit_rate_vs_similar_or_weaker_pct": "...",
+   "median_gap_in_our_dnf": "...",
+   "median_gap_in_other_matches": "...",
+   "fisher_one_sided_p": "...",
+   "sample_matches": "...",
+   "sample_quits": "...",
+   "verdict": "..."
+  },
+  "per_opponent": [
+   {
+    "opponent_id": "...",
+    "opponent": "...",
+    "opponent_skill_rating": "...",
+    "our_skill_rating": "...",
+    "rating_gap": "...",
+    "band": "...",
+    "best_division": "...",
+    "matches": "...",
+    "record": "..."
+   }
+  ],
+  "matches": [
+   {
+    "matchId": "...",
+    "date": "...",
+    "type": "...",
+    "opponent": "...",
+    "opponent_id": "...",
+    "result": "...",
+    "score": "...",
+    "actual_score": "...",
+    "our_skill_rating": "...",
+    "opponent_skill_rating": "...",
+    "rating_gap": "...",
+    "band": "...",
+    "opponent_best_division": "...",
+    "opponent_snapshot_at": "...",
+    "opponent_snapshot_offset_hours": "...",
+    "our_snapshot_at": "...",
+    "approximate": "..."
+   }
+  ]
+ },
+ "early_exits_in_completed": [
+  {
+   "matchId": "...",
+   "date": "...",
+   "opponent": "...",
+   "match_is_dnf": "...",
+   "result": "...",
+   "gamertag": "...",
+   "name": "...",
+   "stats_source": "...",
+   "secondsPlayed": "...",
+   "gameTime": "...",
+   "userResult": "...",
+   "match_clock_end": "...",
+   "status": "...",
+   "joined_minute": "...",
+   "left_minute": "..."
+  }
+ ],
+ "participation": [
+  {
+   "matchId": "...",
+   "date": "...",
+   "opponent": "...",
+   "match_is_dnf": "...",
+   "result": "...",
+   "gamertag": "...",
+   "name": "...",
+   "stats_source": "...",
+   "secondsPlayed": "...",
+   "gameTime": "...",
+   "userResult": "...",
+   "match_clock_end": "...",
+   "status": "...",
+   "joined_minute": "...",
+   "left_minute": "..."
+  }
+ ],
+ "narrative": {
+  "storylines": [
+   {
+    "kind": "...",
+    "en": "...",
+    "ru": "...",
+    "streak": "...",
+    "award": "...",
+    "priority": "..."
+   }
+  ],
+  "changes_since_previous": [
+   {
+    "kind": "...",
+    "en": "...",
+    "ru": "...",
+    "streak": "...",
+    "award": "..."
+   }
+  ],
+  "team_streaks": {
+   "wins": "...",
+   "losses": "...",
+   "unbeaten": "...",
+   "winless": "...",
+   "rage_quits": "...",
+   "opponent_quits": "...",
+   "completed": "...",
+   "clean_sheets": "...",
+   "scoring": "..."
+  },
+  "player_streaks": [
+   {
+    "gamertag": "...",
+    "name": "...",
+    "appearances": "...",
+    "last_appearance": "...",
+    "scoring_streak": "...",
+    "longest_scoring_streak": "...",
+    "goal_drought": "...",
+    "longest_goal_drought": "...",
+    "goal_involvement_streak": "...",
+    "red_card_streak": "...",
+    "matches_since_last_red": "...",
+    "clean_discipline_streak": "...",
+    "red_cards_total": "...",
+    "dnf_matches_played": "...",
+    "first_to_leave_total": "...",
+    "first_to_leave_streak": "...",
+    "goals": "...",
+    "assists": "..."
+   }
+  ],
+  "momentum": {
+   "label": "...",
+   "trend": "...",
+   "last": "...",
+   "previous": "...",
+   "rule": "..."
+  },
+  "records": {
+   "biggest_win": "...",
+   "biggest_loss": "...",
+   "most_goals_by_player": "...",
+   "most_goal_contributions_by_player": "...",
+   "highest_rating": "...",
+   "most_assists_by_player": "...",
+   "highest_scoring_match": "...",
+   "strongest_opponent_beaten": "...",
+   "fastest_rage_quit": "...",
+   "latest_rage_quit": "...",
+   "longest_win_streak": "...",
+   "longest_unbeaten_run": "..."
+  },
+  "sessions": [
+   {
+    "session": "...",
+    "start": "...",
+    "end": "...",
+    "matches": "...",
+    "points": "...",
+    "ppg": "...",
+    "form": "...",
+    "wins": "...",
+    "draws": "...",
+    "losses": "...",
+    "our_dnf": "...",
+    "opp_dnf": "...",
+    "goals_for_real": "...",
+    "goals_against_real": "...",
+    "top_scorers": "...",
+    "red_cards": "...",
+    "first_to_leave": "...",
+    "match_ids": "..."
+   }
+  ],
+  "awards": {
+   "ballon_drat": "...",
+   "rage_quitter": "...",
+   "ghost": "...",
+   "golden_mustard": "...",
+   "iron_man": "...",
+   "sniper": "...",
+   "playmaker": "...",
+   "red_menace": "..."
+  },
+  "power_rankings": {
+   "formula": "...",
+   "weeks": "...",
+   "current": "...",
+   "previous": "..."
+  }
+ },
+ "highlights_scope": {
+  "en": "str",
+  "ru": "str"
+ },
+ "highlights": [
+  {
+   "matchId": "...",
+   "date": "...",
+   "type": "...",
+   "opponent": "...",
+   "result": "...",
+   "ea_score": "...",
+   "facts": "...",
+   "top_performer": "...",
+   "worst_rating": "...",
+   "motm": "...",
+   "red_cards": "...",
+   "zero_pass_players": "...",
+   "hat_tricks": "...",
+   "scorers": "...",
+   "wasteful": "...",
+   "comeback": "...",
+   "joined_late": "...",
+   "players": "...",
+   "played_at": "str: ISO 8601 played-at time, Europe/Prague",
+   "actual_score": "...",
+   "actual_score_source": "...",
+   "rage_quit": "...",
+   "recovered_players": "...",
+   "left_early": "..."
+  }
+ ],
+ "matches": [
+  {
+   "matchId": "...",
+   "date": "...",
+   "type": "...",
+   "opponent": "...",
+   "result": "...",
+   "ea_score": "...",
+   "actual_score": "...",
+   "actual_score_source": "...",
+   "quit_reason": "...",
+   "played_at": "str: ISO 8601 played-at time, Europe/Prague",
+   "events": [
+    {
+     "kind": "str: one of _files.events.kinds",
+     "player": "str | null: EA gamertag; null for a team event",
+     "en": "str",
+     "ru": "str",
+     "value": "optional: number, string or object, depending on kind"
+    }
+   ],
+   "players": "..."
+  }
+ ],
+ "data_as_of": "str: ISO 8601, Europe/Prague. Time the published content last changed. Unchanged polls keep the previous value; this is not the time of the last EA poll.",
+ "latest_match": {
+  "matchId": "str",
+  "timestamp": "str: ISO 8601 played-at time, Europe/Prague",
+  "opponent": "str",
+  "score": "str: Zestion:opponent, e.g. 5:4; real score at abandonment for DNF matches"
+ },
+ "match_count": "int: number of archived matches",
+ "_files": {
+  "reactions.json": {
+   "<matchId>": {
+    "matchId": "str: EA match ID; same as the object key",
+    "en": "str: English report; may contain Markdown",
+    "ru": "str: Russian report; may contain Markdown",
+    "written_at": "str: ISO 8601, Europe/Prague; original chat time for recovered reports, otherwise file modification time",
+    "card": "optional str: local card filename; card images are not published in this repository"
+   }
+  },
+  "events": {
+   "location": "report.json matches[].events",
+   "kinds": {
+    "hat_trick": "value: goals (>=3)",
+    "brace": "value: 2",
+    "perfect_10": "value: 10.0",
+    "motm": "no value",
+    "red_card": "value: red cards",
+    "clean_sheet": "value: real score",
+    "biggest_win": "value: {margin, previous, score}; official score, strictly beats previous wins",
+    "biggest_loss": "value: {margin, previous, score}; real score, strictly beats previous losses",
+    "opponent_quit": "value: {minute, score}; minute is estimated or null",
+    "we_quit": "value: {minute, score}; real score; minute is estimated or null",
+    "left_early": "value: estimated minute",
+    "late_join": "value: estimated joining minute; not a departure",
+    "scoring_streak": "value: consecutive matches scored (>=3); player null for the team",
+    "losing_streak_broken": "value: previous losses (>=2)",
+    "winning_streak_broken": "value: previous wins (>=2)",
+    "unattributed_goals": "value: goals without a known scorer",
+    "comeback": "no value; only from an explicit manual override"
+   }
+  }
+ }
+}
