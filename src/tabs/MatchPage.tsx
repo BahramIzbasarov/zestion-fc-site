@@ -4,7 +4,7 @@ import { CardStrip, PlayerChip, type CardContext } from '../components/CardViews
 import { EventIcon } from '../components/icons'
 import { Scoreboard } from '../components/Scoreboard'
 import { Pager, UnderlineTabs } from '../components/Tabs'
-import { EmptyState, Panel, Rating } from '../components/ui'
+import { EmptyState, Panel, RatFace, Rating } from '../components/ui'
 import { shortName } from '../lib/lore'
 import { formatPragueStamp } from '../lib/format'
 import { renderMarkdown } from '../lib/markdown'
@@ -15,17 +15,20 @@ type Section = 'summary' | 'players' | 'report'
 export function MatchPage({
   ctx,
   matchId,
+  view,
   onScoreHidden,
   onOpenPlayer,
 }: {
   ctx: CardContext
   matchId: string
+  /** `report` starts on the Rat's report. */
+  view?: string
   /** Tells the header when the big scoreboard has scrolled away. */
   onScoreHidden: (hidden: boolean) => void
   onOpenPlayer: (tag: string) => void
 }) {
   const { data, lang, dict } = ctx
-  const [section, setSection] = useState<Section>('summary')
+  const [section, setSection] = useState<Section>(view === 'report' && data.reactions[matchId] ? 'report' : 'summary')
   const board = useRef<HTMLDivElement>(null)
   const match = data.report.matches.find((item) => item.matchId === matchId)
 
@@ -174,7 +177,7 @@ function Report({ ctx, reaction, text }: { ctx: CardContext; reaction: Reaction;
   return (
     <Panel>
       <div className="flex items-center gap-3">
-        <img src="/lore/rat-portrait.webp" alt="" className="h-12 w-12 rounded-full object-cover object-[20%_0%]" />
+        <RatFace className="h-12 w-12" />
         <div>
           <h2 className="text-base font-semibold">{dict.matches.ratReport}</h2>
           <p className="text-xs text-mute">

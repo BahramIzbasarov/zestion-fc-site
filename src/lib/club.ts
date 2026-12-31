@@ -45,6 +45,9 @@ export function biggestDefeat(report: Report): RecordItem | null {
 
 export function recordScore(item: RecordItem): string {
   if (item.score) {
+    // A rage-quit reads "0:3 (real 1:3)". The real score is the one we show first everywhere.
+    const real = item.score.match(/real (\d+):(\d+)/)
+    if (real) return `${real[1]}:${real[2]}`
     const found = item.score.match(/(\d+)\s*[:–-]\s*(\d+)/)
     if (found) return `${found[1]}:${found[2]}`
   }

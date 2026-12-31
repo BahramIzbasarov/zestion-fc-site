@@ -23,6 +23,8 @@ export function OpponentsTab({ ctx, onOpenMatch }: { ctx: CardContext; onOpenMat
     .slice()
     .sort((a, b) => b.opponent_skill_rating - a.opponent_skill_rating)
     .slice(0, 5)
+  // Ratings for fresh matches arrive later. A list of dashes helps nobody.
+  const rated = opp.matches.filter((match) => match.opponent_skill_rating != null).slice(0, 6)
   const series = [
     { label: dict.club, color: '#c98f00' },
     { label: dict.tabs.opponents, color: '#4d8dff' },
@@ -109,9 +111,9 @@ export function OpponentsTab({ ctx, onOpenMatch }: { ctx: CardContext; onOpenMat
             </ul>
           </Panel>
 
-          <Panel title={dict.matches.recent} aside={dict.opponents.rating}>
+          <Panel title={dict.opponents.latestRated} aside={dict.opponents.rating}>
             <ul className="rows -mx-4 -mb-2">
-              {opp.matches.slice(0, 6).map((match) => (
+              {rated.map((match) => (
                 <li key={match.matchId}>
                   <button type="button" onClick={() => onOpenMatch(match.matchId)} className="press flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left">
                     <ResultChip result={match.result} dict={dict} />
@@ -120,7 +122,8 @@ export function OpponentsTab({ ctx, onOpenMatch }: { ctx: CardContext; onOpenMat
                       <span className="block text-xs text-mute">{formatDate(match.date, lang)}</span>
                     </span>
                     <span className="font-display text-2xl tabular-nums">
-                      {match.opponent_skill_rating == null ? '–' : `${match.approximate ? '~' : ''}${match.opponent_skill_rating}`}
+                      {match.approximate ? '~' : ''}
+                      {match.opponent_skill_rating}
                     </span>
                   </button>
                 </li>

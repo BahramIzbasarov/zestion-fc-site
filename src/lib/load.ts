@@ -43,17 +43,17 @@ function parseJson<T>(text: string, label: string): T {
   }
 }
 
-async function readBundle(base: string): Promise<Record<DataFile, string>> {
+async function readBundle(base: string): Promise<Bundle> {
   const entries = await Promise.all(
     DATA_FILES.map(async (name) => {
       const text = await fetchText(`${base}/${name}`)
       return [name, text] as const
     }),
   )
-  return Object.fromEntries(entries) as Record<DataFile, string>
+  return Object.fromEntries(entries) as Bundle
 }
 
-function assemble(files: Record<DataFile, string>, source: ClubData['source']): ClubData {
+function assemble(files: Bundle, source: ClubData['source']): ClubData {
   const report = parseJson<Report>(files['report.json'], 'report.json')
   const jokes = parseJson<JokesFile>(files['jokes.json'], 'jokes.json')
   const narrative = parseJson<NarrativeFile>(files['narrative.json'], 'narrative.json')
@@ -98,12 +98,58 @@ function assemble(files: Record<DataFile, string>, source: ClubData['source']): 
   }
 }
 
-/** Live files from the watcher repo, with the bundled public/data copy as fallback. */
+type Bundle = Record<DataFile, string>
+
+const STORE = 'zestion-data'
+const STORE_KEY = '/zestion-data-bundle'
+
+/** The last good live files, kept on the device. Any failure here only means a slower start. */
+async function readStored(): Promise<Bundle | null> {
+  try {
+    const hit = await (await caches.open(STORE)).match(STORE_KEY)
+    return hit ? ((await hit.json()) as Bundle) : null
+  } catch {
+    return null
+  }
+}
+
+async function store(files: Bundle): Promise<void> {
+  try {
+    await (await caches.open(STORE)).put(STORE_KEY, new Response(JSON.stringify(files)))
+  } catch {
+    // No Cache API here, for example over plain http.
+  }
+}
+
+// Unchanged files give back the same object, so a quiet refresh redraws nothing.
+let latest: { files: Bundle; data: ClubData } | null = null
+
+function toData(files: Bundle, source: ClubData['source']): ClubData {
+  const same = latest?.data.source === source && DATA_FILES.every((name) => latest?.files[name] === files[name])
+  if (!latest || !same) latest = { files, data: assemble(files, source) }
+  return latest.data
+}
+
+export async function cachedClubData(): Promise<ClubData | null> {
+  const files = await readStored()
+  try {
+    // A live answer that came first wins.
+    return files && !latest ? toData(files, 'remote') : null
+  } catch {
+    return null
+  }
+}
+
+/** Live files from the watcher repo, then the copy from the last visit, then the bundled public/data. */
 export async function loadClubData(): Promise<ClubData> {
   try {
-    return assemble(await readBundle(REMOTE_DATA_BASE), 'remote')
+    const files = await readBundle(REMOTE_DATA_BASE)
+    const data = toData(files, 'remote')
+    void store(files)
+    return data
   } catch {
-    return assemble(await readBundle(LOCAL_DATA_BASE), 'bundled')
+    if (latest) return latest.data
+    return (await cachedClubData()) ?? toData(await readBundle(LOCAL_DATA_BASE), 'bundled')
   }
 }
 

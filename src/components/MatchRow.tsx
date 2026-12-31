@@ -16,13 +16,13 @@ export function sameScore(match: Match): boolean {
 }
 
 function statusShort(match: Match, dict: Dict): string {
-  return match.result === 'dnf_loss' || match.result === 'dnf_win' ? 'DNF' : dict.matches.fullTime
+  return match.result === 'dnf_loss' || match.result === 'dnf_win' ? dict.matches.quit : dict.matches.fullTime
 }
 
 /** Two-line scoreboard row; the cards the match produced sit at the end of it. */
 export function MatchRow({ match, ctx, onOpen }: { match: Match; ctx: CardContext; onOpen: () => void }) {
   const { dict, lang } = ctx
-  const [gf, ga] = match.ea_score
+  const [gf, ga] = realScore(match)
   const cards = cardsForMatch(ctx.data, match)
   return (
     <button type="button" onClick={onOpen} className="press flex w-full items-center gap-3 px-4 py-2.5 text-left">
@@ -41,7 +41,7 @@ export function MatchRow({ match, ctx, onOpen }: { match: Match; ctx: CardContex
         </span>
         {sameScore(match) ? null : (
           <span className="block text-xs text-mute">
-            {dict.matches.actual} {scoreText(match.actual_score)}
+            {dict.matches.eaScore} {scoreText(match.ea_score)}
           </span>
         )}
       </span>

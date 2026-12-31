@@ -28,7 +28,7 @@ At runtime the site fetches the live club files from:
 
 Those files are `report.json`, `narrative.json`, `opponents.json`, `jokes.json`, `club_page_awards.json`, `reactions.json`, `report.en.md`, `report.ru.md`, and `report.schema.json`. The host serves them as `text/plain` with `max-age=300`, so the site reads the body as text and parses the JSON itself. A new match does not need a rebuild: reload the page, or wait for the five-minute refresh.
 
-If that fetch fails, the site falls back to the bundled copy in `public/data/`.
+The last live files are kept on the device, so a repeat visit shows them at once and refreshes in the background. If the fetch fails and nothing is kept, the site falls back to the bundled copy in `public/data/`.
 
 `scripts/update-data.sh` still refreshes that bundled fallback:
 
@@ -50,7 +50,7 @@ The script copies these files into `public/data/`:
 
 The Awards section of the Club tab reads the Ballon d'Rat winner from `club_page_awards.json`. Rage-quit scores use `our_dnf_actual_goals_*` and `opp_dnf_actual_goals_*`, kept apart from completed-match goals.
 
-The Awards section and the Home tab read the Ballon d'Rat race, weekly power ranking, momentum, and biggest win and defeat from those files. Nothing in those panels is hardcoded.
+The Awards section and the Home tab read the Ballon d'Rat race, weekly power ranking, momentum, records, and the evening recap from those files. Nothing in those panels is hardcoded.
 
 Every tab and each match page shows `data_as_of` and `latest_match` in Europe/Prague time. A match URL is `#/matches/<matchId>`. The match page shows the score, `played_at`, status, event badges, the player stats table, and the Rat's report from `reactions.json` when that match has one. Report Markdown is escaped before it is rendered.
 

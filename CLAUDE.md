@@ -29,7 +29,7 @@ npm run preview
 ```
 index.html                 App shell, favicon, link-preview tags
 src/main.tsx               React mount
-src/App.tsx                Hash routing, language toggle, data load, tab chrome
+src/App.tsx                Page shell, language toggle, data load, tab chrome
 src/i18n.ts                EN and RU UI strings
 src/types.ts               Types for the loaded JSON
 src/index.css              Tailwind entry and a few shared classes
@@ -37,10 +37,18 @@ src/tabs/                  One file per tab or Club section, plus MatchPage
 src/components/FutCard.tsx The FC-style card: one SVG for every size
 src/components/CardArt.tsx Colours and artwork for each card kind
 src/components/CardViews.tsx Card strip, avatar chip, tilting card, full-screen viewer
+src/components/Evening.tsx Evening recap on Home
+src/components/MePanel.tsx "Which one are you?" and the visitor's own form on Home
+src/components/Compare.tsx Player against teammate, in the player sheet
 src/components/Tabs.tsx    Sliding tabs, segmented control, swipeable pager
 src/components/            Player sheet, rows, shared UI, data-as-of line
 src/lib/cards.ts           Which card a performance earns
-src/lib/load.ts            Runtime data fetch and fallback
+src/lib/route.ts           Hash parsing, opening and closing sheets, Back
+src/lib/load.ts            Runtime data fetch, on-device copy, and fallback
+src/lib/evening.ts         Playing sessions joined with their matches
+src/lib/me.ts              Who the visitor is, and which cards are new to them
+src/lib/share.ts           Draws a card as a PNG for the share sheet
+src/lib/words.ts           Russian formulas, award details, week dates
 src/lib/format.ts          Scores, dates, Prague timestamps
 src/lib/club.ts            Ballon race, weekly power, biggest win/defeat
 src/lib/ovr.ts             Player card OVR
@@ -68,13 +76,19 @@ Routing is hash-based. Reloading a hash URL works on the static host.
 | `#/opponents` | Club: opponents |
 | `#/rage` | Club: rage-quits |
 
-Any of these can carry `?card=<matchId>~<gamertag>`, which opens that earned card over the page.
+Any of these can carry `?card=<matchId>~<gamertag>`, which opens that earned card over the page, and `?player=<gamertag>`, which opens that player's sheet over it. `#/matches/<matchId>?view=report` starts on the Rat's report.
 
-`src/App.tsx` reads the hash on load and on `hashchange`. An unknown hash falls back to Home.
+Navigate only through `src/lib/route.ts`. It marks the history entries it pushes, so closing a sheet steps back over its entry instead of adding one. Setting `location.hash` directly to close something makes Back reopen it.
 
-The five tabs are Home, Matches, Cards, Squad, and Club. Club holds Awards, Opponents, and Rage-quits as sections, each with its own hash. Desktop uses the header nav. Mobile uses the floating bottom nav. Tapping a match goes to `#/matches/<matchId>`. That match page is a full view, not a sheet. A player sheet stays on the squad route.
+`src/lib/route.ts` parses the hash; `src/App.tsx` rereads it on load and on `hashchange`. An unknown hash falls back to Home.
+
+The five tabs are Home, Matches, Cards, Squad, and Club. Club holds Awards, Opponents, and Rage-quits as sections, each with its own hash. Desktop uses the header nav. Mobile uses the floating bottom nav. Tapping a match goes to `#/matches/<matchId>`. That match page is a full view, not a sheet. A player sheet opens over the current page, and closing it leaves the visitor where they were.
 
 English is the default. The EN/RU control writes `zestion-lang` in `localStorage`. `ru` selects Russian; anything else stays English.
+
+## On the device
+
+`localStorage` holds `zestion-lang`, `zestion-me` (the gamertag the visitor picked, or `none`), and `zestion-seen` (the newest match they have seen, for the "New" mark on cards). The Cache API holds the last good live files under `zestion-data`.
 
 ## Special cards
 
@@ -106,7 +120,9 @@ Required files, all of them:
 
 The host serves these as `text/plain` with `max-age=300`. Read the body as text and parse JSON yourself. Do not rely on `response.json()` or on a JSON content type. CORS currently allows the browser fetch. A new match must show up without a rebuild: the app loads on open, again when the tab becomes visible, and every five minutes.
 
-If the remote fetch fails, fall back to the bundled copy in `public/data/`, served at `/data/`. Keep the same file names there. `scripts/update-data.sh` refreshes that fallback. The fallback is a snapshot; the live source is the GitHub URL above.
+On open the site shows the live files saved on the last visit, if there are any, and replaces them when the fetch finishes.
+
+If the remote fetch fails, keep the saved files. With none saved, fall back to the bundled copy in `public/data/`, served at `/data/`. Keep the same file names there. `scripts/update-data.sh` refreshes that fallback. The fallback is a snapshot; the live source is the GitHub URL above.
 
 `src/lib/load.ts` is the data loading layer. Keep the remote URL, the file list, text parsing, and the bundled fallback compatible with the published files.
 
@@ -142,6 +158,10 @@ Hide the Rat's report entirely when the match has no entry. Render report Markdo
 ### Language and the data-as-of line
 
 Every tab and each match page shows a data-as-of line built from `data_as_of` and `latest_match`, in Europe/Prague time, following the EN/RU toggle. The current English line looks like `EA data as of 20:41, 30 Dec · last match: FantaCalcio 5:4`. The wording can change with the layout. The line still has to use those fields and Prague time.
+
+Wherever a match has one main score it is the real one: `actual_score` when present, otherwise `ea_score`. The EA score is small print next to it.
+
+Formulas and award details in the data are English only. `src/lib/words.ts` translates formulas by their exact text and shows the original when that text changes. Update the translation when a formula changes.
 
 ## Production
 

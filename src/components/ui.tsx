@@ -76,18 +76,33 @@ export function ResultChip({ result, dict, long = false }: { result: MatchResult
   )
 }
 
-export function FormStrip({ items, dict }: { items: { id: string; result: MatchResult; title: string }[]; dict: Dict }) {
+/** One chip per match. Each opens its match. */
+export function FormStrip({
+  items,
+  dict,
+  label,
+  onOpen,
+}: {
+  items: { id: string; result: MatchResult; title: string }[]
+  dict: Dict
+  label: string
+  onOpen: (id: string) => void
+}) {
   return (
-    <div className="flex gap-1" role="list" aria-label={dict.home.form}>
+    <div className="flex gap-1" role="group" aria-label={label}>
       {items.map((item) => (
-        <span
+        <button
           key={item.id}
-          role="listitem"
+          type="button"
           title={item.title}
-          className={`grid h-7 min-w-0 max-w-10 flex-1 place-items-center overflow-hidden rounded-md text-xs font-bold ${TONES[resultTone(item.result)]}`}
+          aria-label={`${item.title}, ${longResult(item.result, dict)}`}
+          onClick={() => onOpen(item.id)}
+          className="press -my-2 min-w-0 max-w-10 flex-1 py-2"
         >
-          {item.result === 'dnf_loss' ? <span aria-label={dict.result.dnfLossLong}>☠</span> : dict.result[item.result]}
-        </span>
+          <span className={`grid h-7 place-items-center overflow-hidden rounded-md text-xs font-bold ${TONES[resultTone(item.result)]}`}>
+            {item.result === 'dnf_loss' ? '☠' : dict.result[item.result]}
+          </span>
+        </button>
       ))}
     </div>
   )
@@ -122,6 +137,26 @@ export function Rating({ value, large = false }: { value: number | null; large?:
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return <p className="rounded-2xl bg-panel px-4 py-8 text-center text-sm text-mute">{children}</p>
+}
+
+/** The Rat's head, cropped out of its portrait. */
+export function RatFace({ className = '' }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`block shrink-0 rounded-full bg-black bg-[url(/lore/rat-portrait.webp)] bg-[length:173%_auto] bg-[position:0%_0%] bg-no-repeat ${className}`}
+    />
+  )
+}
+
+/** Small print that stays folded until someone wants it. */
+export function Formula({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details className="-mb-3 mt-3 text-xs text-mute">
+      <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{label}</summary>
+      <p className="pb-3 leading-relaxed">{children}</p>
+    </details>
+  )
 }
 
 /** The club badge, cropped tight out of the poster it comes from. */

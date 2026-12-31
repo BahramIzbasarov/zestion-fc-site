@@ -14,6 +14,12 @@ function inline(value: string): string {
     .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
 }
 
+/** The opening of a report as plain text, for a teaser. React escapes it. */
+export function firstParagraph(source: string): string {
+  const [first = ''] = source.replace(/\r\n/g, '\n').trim().split(/\n{2,}/)
+  return first.replace(/[*`#]/g, '').replace(/\s+/g, ' ').trim()
+}
+
 /** Render a small Markdown subset. Source HTML is escaped and never passed through. */
 export function renderMarkdown(source: string): string {
   const escaped = escapeHtml(source.replace(/\r\n/g, '\n').trim())

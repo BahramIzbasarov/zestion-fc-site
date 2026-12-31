@@ -34,7 +34,7 @@ export function ClubTab({
       </div>
       <div className="pt-3">
         <Pager ids={CLUB_SECTIONS} active={section} onChange={onSection}>
-          {section === 'awards' ? <AwardsTab ctx={ctx} onOpenPlayer={onOpenPlayer} /> : null}
+          {section === 'awards' ? <AwardsTab ctx={ctx} onOpenMatch={onOpenMatch} onOpenPlayer={onOpenPlayer} /> : null}
           {section === 'opponents' ? <OpponentsTab ctx={ctx} onOpenMatch={onOpenMatch} /> : null}
           {section === 'rage' ? <RageTab ctx={ctx} onOpenMatch={onOpenMatch} onOpenPlayer={onOpenPlayer} /> : null}
         </Pager>

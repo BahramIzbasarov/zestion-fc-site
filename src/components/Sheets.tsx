@@ -7,15 +7,16 @@ import { computeOvr } from '../lib/ovr'
 import type { PlayerStats } from '../types'
 import { SKINS } from './CardArt'
 import { CardStrip, TiltCard, wornFace, type CardContext } from './CardViews'
+import { Compare } from './Compare'
 import { CloseIcon } from './icons'
 import { Pager, Segmented } from './Tabs'
 import { EmptyState, Panel } from './ui'
 
 const TrendChart = lazy(() => import('./Charts').then((module) => ({ default: module.TrendChart })))
 
-type View = 'overview' | 'stats' | 'cards'
+type View = 'overview' | 'stats' | 'cards' | 'compare'
 
-export function PlayerSheet({ ctx, gamertag, onClose }: { ctx: CardContext; gamertag: string; onClose: () => void }) {
+export function PlayerSheet({ ctx, gamertag, onPickMe, onClose }: { ctx: CardContext; gamertag: string; onPickMe: (tag: string) => void; onClose: () => void }) {
   const { data, lang, dict } = ctx
   const dialog = useRef<HTMLDialogElement>(null)
   const sheet = useRef<HTMLDivElement>(null)
@@ -24,8 +25,8 @@ export function PlayerSheet({ ctx, gamertag, onClose }: { ctx: CardContext; game
   const completed = data.report.players_completed.find((item) => item.gamertag === gamertag)
   const face = wornFace(ctx, gamertag)
   const cards = ctx.cards.filter((card) => card.gamertag === gamertag)
-  const views: View[] = player?.games ? ['overview', 'stats', 'cards'] : ['overview']
-  const labels: Record<View, string> = { overview: dict.squad.overview, stats: dict.squad.statsTab, cards: dict.squad.cards }
+  const views: View[] = player?.games ? ['overview', 'stats', 'cards', 'compare'] : ['overview']
+  const labels: Record<View, string> = { overview: dict.squad.overview, stats: dict.squad.statsTab, cards: dict.squad.cards, compare: dict.squad.compare }
 
   useEffect(() => {
     const node = dialog.current
@@ -79,10 +80,21 @@ export function PlayerSheet({ ctx, gamertag, onClose }: { ctx: CardContext; game
             <TiltCard face={face} className="sheet-card mx-auto w-48" />
             <h1 className="mt-3 text-center text-2xl font-bold">{loc(player.name, lang)}</h1>
             <p className="mt-1 text-center text-sm text-mute">
-              {loreFor(gamertag).nickname[lang]}, {dict.positions[loreFor(gamertag).position]}, OVR {computeOvr(player) ?? '–'}
+              {loreFor(gamertag).nickname[lang]}, {dict.positions[loreFor(gamertag).position]}, {dict.squad.overall.toLowerCase()} OVR {computeOvr(player) ?? '–'}
             </p>
+            {player.games ? (
+              <div className="mt-1 text-center">
+                {ctx.me === gamertag ? (
+                  <p className="grid min-h-11 place-items-center text-sm font-semibold text-gold">{dict.home.itsYou}</p>
+                ) : (
+                  <button type="button" onClick={() => onPickMe(gamertag)} className="press min-h-11 px-4 text-sm font-semibold text-mute underline underline-offset-4">
+                    {dict.home.thatsMe}
+                  </button>
+                )}
+              </div>
+            ) : null}
             {views.length > 1 ? (
-              <div className="mt-4">
+              <div className="mt-2">
                 <Segmented label={loc(player.name, lang)} items={views.map((id) => ({ id, label: labels[id] }))} active={view} onChange={setView} />
               </div>
             ) : null}
@@ -90,6 +102,7 @@ export function PlayerSheet({ ctx, gamertag, onClose }: { ctx: CardContext; game
               <Pager ids={views} active={view} onChange={setView}>
                 {view === 'overview' ? <Overview ctx={ctx} player={player} /> : null}
                 {view === 'stats' ? <StatTable ctx={ctx} all={player} completed={completed} /> : null}
+                {view === 'compare' ? <Compare ctx={ctx} player={player} /> : null}
                 {view === 'cards' ? (
                   cards.length ? (
                     <Panel title={dict.cards.history} aside={cards.length}>

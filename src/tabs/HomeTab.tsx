@@ -1,57 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CardStrip, type CardContext } from '../components/CardViews'
 import { SKINS } from '../components/CardArt'
+import { EveningRecap } from '../components/Evening'
 import { MatchRow } from '../components/MatchRow'
+import { MePanel } from '../components/MePanel'
 import { Ranking } from '../components/Ranking'
 import { Scoreboard } from '../components/Scoreboard'
 import { Segmented } from '../components/Tabs'
-import { Fact, FormStrip, Panel } from '../components/ui'
-import { ballonRace, biggestDefeat, biggestWin, movementLabel, recordScore, weeklyPower } from '../lib/club'
-import { formatDate, scoreText } from '../lib/format'
-import type { MatchResult, RecordItem } from '../types'
-
-export function RecordPair({ ctx }: { ctx: CardContext }) {
-  const { report } = ctx.data
-  const pairs: [RecordItem | null, string, string][] = [
-    [biggestWin(report), ctx.dict.home.biggestWin, 'text-win'],
-    [biggestDefeat(report), ctx.dict.home.biggestDefeat, 'text-loss'],
-  ]
-  if (!pairs.some(([item]) => item)) return null
-  return (
-    <Panel className="grid grid-cols-2 gap-4">
-      {pairs.map(([item, label, tone]) =>
-        item ? (
-          <Fact key={label} label={label} tone={tone}>
-            {recordScore(item)}
-            <span className="mt-1 block truncate font-sans text-sm font-semibold text-ink">{item.opponent}</span>
-            {item.date ? <span className="block font-sans text-xs font-normal text-mute">{formatDate(item.date, ctx.lang)}</span> : null}
-          </Fact>
-        ) : null,
-      )}
-    </Panel>
-  )
-}
+import { Fact, Panel, RatFace } from '../components/ui'
+import { ballonRace, movementLabel, weeklyPower } from '../lib/club'
+import { evenings } from '../lib/evening'
+import { firstParagraph } from '../lib/markdown'
+import { markSeen } from '../lib/me'
+import { weekDays } from '../lib/words'
 
 export function HomeTab({
   ctx,
   onOpenMatch,
+  onOpenReport,
   onOpenPlayer,
+  onPickMe,
   onAllMatches,
 }: {
   ctx: CardContext
   onOpenMatch: (id: string) => void
+  onOpenReport: (id: string) => void
   onOpenPlayer: (tag: string) => void
+  onPickMe: (tag: string | null) => void
   onAllMatches: () => void
 }) {
   const { data, dict, lang } = ctx
   const { report } = data
   const [board, setBoard] = useState<'power' | 'race'>('power')
-  const sequence = report.season.by_type.league?.last_10_sequence ?? report.matches.slice(0, 10).map((m) => m.result)
-  const formItems = report.matches.slice(0, sequence.length).map((m, i) => ({
-    id: m.matchId,
-    result: (sequence[i] ?? m.result) as MatchResult,
-    title: `${m.opponent} ${scoreText(m.ea_score)}`,
-  }))
+  useEffect(() => markSeen(data), [data])
+
   const streaks = report.narrative.team_streaks
   const last10 = report.season.last_10_any
   const active =
@@ -66,19 +48,18 @@ export function HomeTab({
             : null
   const latest = report.matches[0]
   const latestCards = latest ? ctx.cards.filter((card) => card.match.matchId === latest.matchId) : []
-  const olderCards = ctx.cards.filter((card) => card.match.matchId !== latest?.matchId).slice(0, 10)
+  const evening = evenings(data)[0]
   const power = weeklyPower(data)
-  const story = report.narrative.storylines[0]
   const momentum = report.narrative.momentum
-  const momentumForm = (momentum.last.list ?? []).map((item) => ({
-    id: item.matchId,
-    result: item.kind,
-    title: `${item.opponent} ${item.score}`,
-  }))
+  const told = report.matches.find((match) => data.reactions[match.matchId])
+  const reaction = told ? data.reactions[told.matchId] : undefined
+  const quote = reaction ? firstParagraph(lang === 'ru' ? reaction.ru || reaction.en : reaction.en || reaction.ru) : ''
 
   return (
     <div className="space-y-3 lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-4 lg:space-y-0">
       <div className="space-y-3">
+        {evening ? <EveningRecap ctx={ctx} evening={evening} onOpenMatch={onOpenMatch} onOpenPlayer={onOpenPlayer} /> : null}
+
         {latest ? (
           <section
             className="overflow-hidden rounded-2xl bg-panel p-4"
@@ -99,12 +80,28 @@ export function HomeTab({
           </section>
         ) : null}
 
+        <MePanel ctx={ctx} onPick={onPickMe} onOpenPlayer={onOpenPlayer} />
+
+        {told && quote ? (
+          <section className="rounded-2xl bg-panel">
+            <button type="button" onClick={() => onOpenReport(told.matchId)} className="press flex w-full items-start gap-3 p-4 text-left">
+              <RatFace className="h-12 w-12" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-semibold">{dict.home.ratSays}</span>
+                <span className="mt-1 line-clamp-4 text-[15px] leading-relaxed">{quote}</span>
+                <span className="mt-2 block text-sm font-semibold text-gold">{dict.home.readReport}</span>
+              </span>
+            </button>
+          </section>
+        ) : null}
+      </div>
+
+      <div className="space-y-3">
         <Panel
           title={dict.home.form}
-          aside={`${last10.wins + last10.dnf_wins}${dict.result.win} ${last10.draws}${dict.result.draw} ${last10.losses + last10.dnf_losses}${dict.result.loss}`}
+          aside={`${dict.momentum[momentum.label] ?? momentum.label}, ${last10.wins + last10.dnf_wins}${dict.result.win} ${last10.draws}${dict.result.draw} ${last10.losses + last10.dnf_losses}${dict.result.loss}`}
         >
-          <FormStrip items={formItems} dict={dict} />
-          <div className="mt-4 grid grid-cols-3 gap-3 border-t border-line pt-4">
+          <div className="grid grid-cols-3 gap-3">
             <Fact label={dict.home.rating}>{report.opponents.our_skill_rating_latest}</Fact>
             <Fact label={active ? active.label : dict.home.noStreak}>{active?.n ?? '–'}</Fact>
             <Fact label={`${dict.home.ptsPerMatch}, ${dict.home.lastFive.toLowerCase()}`}>{momentum.last.ppg}</Fact>
@@ -119,21 +116,13 @@ export function HomeTab({
             </button>
           </div>
           <div className="rows">
-            {report.matches.slice(1, 5).map((match) => (
+            {report.matches.slice(1, 4).map((match) => (
               <MatchRow key={match.matchId} match={match} ctx={ctx} onOpen={() => onOpenMatch(match.matchId)} />
             ))}
           </div>
         </section>
 
-        {olderCards.length ? (
-          <Panel title={dict.cards.latest}>
-            <CardStrip ctx={ctx} cards={olderCards} caption />
-          </Panel>
-        ) : null}
-      </div>
-
-      <div className="space-y-3">
-        <Panel title={dict.home.rankings} aside={board === 'power' ? power.week : undefined}>
+        <Panel title={dict.home.rankings} aside={board === 'power' ? weekDays(power.week, lang) : undefined}>
           <div className="mb-2 rounded-full bg-page">
             <Segmented
               label={dict.home.rankings}
@@ -155,19 +144,6 @@ export function HomeTab({
             }
           />
         </Panel>
-
-        <Panel title={dict.home.momentum} aside={`${dict.home.previousFive}: ${momentum.previous.form}, ${momentum.previous.ppg}`}>
-          <p className="mb-3 text-xl font-semibold">{dict.momentum[momentum.label] ?? momentum.label}</p>
-          {momentumForm.length ? <FormStrip items={momentumForm} dict={dict} /> : null}
-        </Panel>
-
-        {story ? (
-          <Panel title={dict.home.story}>
-            <p className="text-[15px] leading-relaxed">{lang === 'ru' ? story.ru : story.en}</p>
-          </Panel>
-        ) : null}
-
-        <RecordPair ctx={ctx} />
 
         <Panel title={dict.home.lore}>
           <div className="no-bar -mx-4 flex gap-2 overflow-x-auto px-4" data-hscroll>

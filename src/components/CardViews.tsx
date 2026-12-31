@@ -1,9 +1,12 @@
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import type { Dict } from '../i18n'
-import { loc } from '../i18n'
+import { fill, loc } from '../i18n'
 import { baseKind, currentCard, isShame, realScore, type EarnedCard } from '../lib/cards'
-import { formatDate, scoreText } from '../lib/format'
+import { formatDate, formatPragueStamp, scoreText } from '../lib/format'
 import { gsap, motionOk, useGSAP } from '../lib/motion'
+import { isNewCard } from '../lib/me'
+import { computeOvr } from '../lib/ovr'
+import { cardImage, shareFile } from '../lib/share'
 import type { ClubData, Lang } from '../types'
 import { SKINS } from './CardArt'
 import { baseFace, earnedFace, FutCard, type CardFace } from './FutCard'
@@ -14,6 +17,8 @@ export interface CardContext {
   cards: EarnedCard[]
   lang: Lang
   dict: Dict
+  /** The visitor's own gamertag, once they have picked it. */
+  me: string | null
   onOpenCard: (id: string) => void
 }
 
@@ -45,6 +50,7 @@ export function CardStrip({ ctx, cards, caption = false }: { ctx: CardContext; c
           <FutCard face={earnedFace(card, ctx.lang, ctx.dict)} />
           {caption ? (
             <span className="mt-1 block truncate text-xs text-mute">
+              {isNewCard(card) ? <span className="font-semibold text-gold">{ctx.dict.cards.fresh} </span> : null}
               {card.match.opponent} {scoreText(realScore(card.match))}
             </span>
           ) : null}
@@ -94,6 +100,37 @@ export function CardViewer({
   const root = useRef<HTMLDialogElement>(null)
   const skin = SKINS[card.kind]
   const player = ctx.data.report.players_all.find((item) => item.gamertag === card.gamertag)
+  const base = player ? computeOvr(player) : null
+  const boost = base == null ? 0 : card.ovr - base
+  const [picture, setPicture] = useState<File | 'failed' | null>(null)
+  const [saved, setSaved] = useState(false)
+  const title = `${dict.club} ${scoreText(realScore(card.match))} ${card.match.opponent}`
+  const note = card.match.played_at ? formatPragueStamp(card.match.played_at, lang) : formatDate(card.match.date, lang)
+
+  // Drawn ahead of the tap: phones only open the share sheet straight from one.
+  useEffect(() => {
+    let live = true
+    const timer = setTimeout(() => {
+      const drawing = root.current?.querySelector<SVGSVGElement>('svg.fut-card')
+      if (!drawing) return
+      cardImage(drawing, skin.glow, title, note)
+        .then((file) => live && setPicture(file))
+        .catch(() => live && setPicture('failed'))
+    }, 1300)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
+  }, [skin.glow, title, note])
+
+  const share = async () => {
+    if (!(picture instanceof File)) return
+    try {
+      setSaved((await shareFile(picture)) === 'saved')
+    } catch {
+      setPicture('failed')
+    }
+  }
 
   useEffect(() => {
     const dialog = root.current
@@ -158,10 +195,23 @@ export function CardViewer({
               </li>
             ))}
           </ul>
-          <button type="button" onClick={onOpenMatch} className="viewer-line press mt-4 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-raised px-3 text-left">
+          {base == null ? null : (
+            <p className="viewer-line mt-3 text-xs text-mute">
+              {fill(dict.squad.cardOvr, { card: card.ovr, base, boost: boost < 0 ? `− ${-boost}` : `+ ${boost}`, kind: dict.cards.kinds[card.kind].name })}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={share}
+            disabled={!(picture instanceof File)}
+            className="viewer-line press mt-4 min-h-12 w-full rounded-xl bg-gold px-3 text-sm font-bold text-black transition-colors disabled:bg-raised disabled:text-mute"
+          >
+            {picture === 'failed' ? dict.cards.shareFailed : saved ? dict.cards.saved : dict.cards.share}
+          </button>
+          <button type="button" onClick={onOpenMatch} className="viewer-line press mt-2 flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-raised px-3 text-left">
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold">
-                {dict.club} {scoreText(realScore(card.match))} {card.match.opponent}
+                {title}
               </span>
               <span className="text-xs text-mute">
                 {dict.cards.openMatch}, {formatDate(card.match.date, lang)}

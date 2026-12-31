@@ -261,6 +261,15 @@ export interface Highlight {
   top_performer: { name: Localized; rating: number; goals: number; assists: number } | null
 }
 
+export interface PlayerStreaks {
+  gamertag: string
+  scoring_streak: number
+  goal_involvement_streak: number
+  goal_drought: number
+  clean_discipline_streak: number
+  first_to_leave_streak: number
+}
+
 export interface Report {
   generated_at: string
   data_as_of?: string
@@ -356,7 +365,13 @@ export interface Report {
       opp_dnf: number
       goals_for_real: number
       goals_against_real: number
+      points?: number
+      match_ids?: string[]
+      top_scorers?: { gamertag: string; name: Localized; goals: number }[]
+      red_cards?: { gamertag: string; name: Localized; red_cards: number }[]
+      first_to_leave?: { gamertag: string; name: Localized; count: number }[]
     }[]
+    player_streaks?: PlayerStreaks[]
   }
   highlights: Highlight[]
   matches: Match[]
@@ -365,6 +380,7 @@ export interface Report {
 export interface Gag {
   id: string
   subject: string
+  tags?: string[]
   text: string
   text_ru: string
 }

@@ -6,6 +6,7 @@ import { Headline, Panel, Rating } from '../components/ui'
 import { pct } from '../lib/format'
 import { shortName } from '../lib/lore'
 import { computeOvr, OVR_FORMULA } from '../lib/ovr'
+import { formulaText } from '../lib/words'
 import type { PlayerStats } from '../types'
 
 type View = 'cards' | 'table'
@@ -56,7 +57,7 @@ export function SquadTab({ ctx, onOpen }: { ctx: CardContext; onOpen: (gamertag:
           <div className="space-y-3">
             <SquadTable ctx={ctx} players={active} onOpen={onOpen} />
             <Panel title={dict.squad.formulaTitle}>
-              <p className="max-w-prose text-sm leading-relaxed text-mute">{OVR_FORMULA}</p>
+              <p className="max-w-prose text-sm leading-relaxed text-mute">{formulaText(OVR_FORMULA, ctx.lang)}</p>
             </Panel>
           </div>
         )}
@@ -68,7 +69,7 @@ export function SquadTab({ ctx, onOpen }: { ctx: CardContext; onOpen: (gamertag:
 function SquadTable({ ctx, players, onOpen }: { ctx: CardContext; players: PlayerStats[]; onOpen: (gamertag: string) => void }) {
   const { dict, lang } = ctx
   const columns: Column[] = [
-    { key: 'ovr', label: 'OVR', value: computeOvr },
+    { key: 'ovr', label: `${dict.squad.overall} OVR`, value: computeOvr },
     { key: 'rating', label: dict.stats.rat, value: (p) => p.avg_rating },
     { key: 'games', label: dict.squad.games, value: (p) => p.games },
     { key: 'goals', label: dict.stats.gls, value: (p) => p.goals },

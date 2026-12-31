@@ -7,46 +7,18 @@ import { useInk } from './components/Tabs'
 import { Crest } from './components/ui'
 import { t } from './i18n'
 import { allCards, realScore } from './lib/cards'
-import { loadClubData } from './lib/load'
+import { cachedClubData, loadClubData } from './lib/load'
+import { closeOverlay, go, goBack, openOverlay, parseHash, swapCardForPlayer, TABS, type Tab } from './lib/route'
+import { readMe, saveMe } from './lib/me'
 import { gsap, motionOk, useGSAP } from './lib/motion'
 import { CardsTab } from './tabs/CardsTab'
-import { CLUB_SECTIONS, ClubTab, type ClubSection } from './tabs/ClubTab'
+import { ClubTab } from './tabs/ClubTab'
 import { HomeTab } from './tabs/HomeTab'
 import { MatchPage } from './tabs/MatchPage'
 import { MatchesTab, type MatchFilter } from './tabs/MatchesTab'
 import { SquadTab } from './tabs/SquadTab'
 import type { ClubData, Lang } from './types'
 
-type Tab = 'home' | 'matches' | 'cards' | 'squad' | 'club'
-
-const TABS: Tab[] = ['home', 'matches', 'cards', 'squad', 'club']
-
-interface Route {
-  tab: Tab
-  section: ClubSection
-  player?: string
-  match?: string
-  /** `<matchId>~<gamertag>`, an earned card open on top of the page. */
-  card?: string
-}
-
-function parseHash(): Route {
-  const [path, query] = window.location.hash.replace(/^#\/?/, '').split('?')
-  const [head, id] = path.split('/')
-  const card = new URLSearchParams(query).get('card') ?? undefined
-  const route: Route = { tab: 'home', section: 'awards', card }
-  if (CLUB_SECTIONS.includes(head as ClubSection)) return { ...route, tab: 'club', section: head as ClubSection }
-  if (head === 'squad') return { ...route, tab: 'squad', player: id || undefined }
-  if (head === 'matches') return { ...route, tab: 'matches', match: id || undefined }
-  if (TABS.includes(head as Tab)) return { ...route, tab: head as Tab }
-  return route
-}
-
-const currentPath = () => window.location.hash.split('?')[0]
-
-const go = (path: string) => {
-  window.location.hash = `#/${path}`
-}
 const tabPath = (tab: Tab) => (tab === 'club' ? 'awards' : tab)
 
 export default function App() {
@@ -54,6 +26,7 @@ export default function App() {
   const [data, setData] = useState<ClubData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [route, setRoute] = useState(parseHash)
+  const [me, setMe] = useState(readMe)
   const [filter, setFilter] = useState<MatchFilter>('all')
   const [scoreHidden, setScoreHidden] = useState(false)
   const dict = t(lang)
@@ -71,6 +44,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    // Last visit's data goes up at once; the live files replace it when they arrive.
+    void cachedClubData().then((saved) => saved && setData((now) => now ?? saved))
     load(true)
     const id = window.setInterval(() => load(false), 5 * 60 * 1000)
     const onVisible = () => {
@@ -98,23 +73,26 @@ export default function App() {
 
   // The page under any sheet or card. Moving between pages animates; opening a sheet does not.
   const page = route.match ? `match/${route.match}` : route.tab
+  // Club sections are pages of their own as far as scrolling goes.
+  const place = route.tab === 'club' ? `club/${route.section}` : page
+  const lastPlace = useRef(place)
   const main = useRef<HTMLDivElement>(null)
   const lastPage = useRef(page)
   const scrolls = useRef(new Map<string, number>())
-  const cameFrom = useRef('matches')
 
   useEffect(() => {
-    const save = () => scrolls.current.set(page, window.scrollY)
+    const save = () => scrolls.current.set(place, window.scrollY)
     window.addEventListener('scroll', save, { passive: true })
     return () => window.removeEventListener('scroll', save)
-  }, [page])
+  }, [place])
 
   useLayoutEffect(() => {
-    if (lastPage.current === page) return
+    if (lastPlace.current === place) return
     // Leaving a match returns you to where you were in the list.
-    const back = lastPage.current.startsWith('match/') && !page.startsWith('match/')
-    window.scrollTo(0, back ? (scrolls.current.get(page) ?? 0) : 0)
-  }, [page])
+    const back = lastPlace.current.startsWith('match/') && !place.startsWith('match/')
+    lastPlace.current = place
+    window.scrollTo(0, back ? (scrolls.current.get(place) ?? 0) : 0)
+  }, [place])
 
   useGSAP(
     () => {
@@ -158,13 +136,14 @@ export default function App() {
     )
   }
 
-  const ctx: CardContext = { data, cards, lang, dict, onOpenCard: (id) => (window.location.hash = `${currentPath() || '#/home'}?card=${encodeURIComponent(id)}`) }
-  const openMatch = (id: string) => {
-    if (!route.match) cameFrom.current = route.tab === 'club' ? route.section : route.tab
-    go(`matches/${id}`)
+  const ctx: CardContext = { data, cards, lang, dict, me, onOpenCard: (id) => openOverlay('card', id) }
+  const openMatch = (id: string) => go(`matches/${id}`)
+  const openReport = (id: string) => go(`matches/${id}?view=report`)
+  const openPlayer = (tag: string) => openOverlay('player', tag)
+  const pickMe = (tag: string | null) => {
+    saveMe(tag)
+    setMe(tag)
   }
-  const openPlayer = (tag: string) => go(`squad/${tag}`)
-  const closeCard = () => (window.location.hash = currentPath())
   const match = route.match ? data.report.matches.find((item) => item.matchId === route.match) : undefined
   const openCard = route.card ? cards.find((card) => card.id === route.card) : undefined
 
@@ -174,7 +153,7 @@ export default function App() {
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
           {route.match ? (
             <>
-              <button type="button" onClick={() => go(cameFrom.current)} aria-label={dict.matches.back} className="-ml-2 grid h-11 w-11 place-items-center">
+              <button type="button" onClick={() => goBack('matches')} aria-label={dict.matches.back} className="-ml-2 grid h-11 w-11 place-items-center">
                 <BackIcon />
               </button>
               {match ? (
@@ -211,9 +190,9 @@ export default function App() {
       <main className="mx-auto max-w-5xl overflow-x-clip px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-3 md:pb-10">
         <div ref={main}>
           {route.match ? (
-            <MatchPage key={route.match} ctx={ctx} matchId={route.match} onScoreHidden={setScoreHidden} onOpenPlayer={openPlayer} />
+            <MatchPage key={route.match} ctx={ctx} view={route.view} matchId={route.match} onScoreHidden={setScoreHidden} onOpenPlayer={openPlayer} />
           ) : route.tab === 'home' ? (
-            <HomeTab ctx={ctx} onOpenMatch={openMatch} onOpenPlayer={openPlayer} onAllMatches={() => go('matches')} />
+            <HomeTab ctx={ctx} onOpenMatch={openMatch} onOpenReport={openReport} onOpenPlayer={openPlayer} onPickMe={pickMe} onAllMatches={() => go('matches')} />
           ) : route.tab === 'matches' ? (
             <MatchesTab ctx={ctx} filter={filter} onFilter={setFilter} onOpen={openMatch} />
           ) : route.tab === 'cards' ? (
@@ -231,15 +210,15 @@ export default function App() {
         <MainNav tab={route.tab} labels={dict.tabs} variant="pill" />
       </div>
 
-      {route.player ? <PlayerSheet key={route.player} ctx={ctx} gamertag={route.player} onClose={() => go('squad')} /> : null}
+      {route.player ? <PlayerSheet key={route.player} ctx={ctx} gamertag={route.player} onPickMe={pickMe} onClose={() => closeOverlay('player')} /> : null}
       {openCard ? (
         <CardViewer
           key={openCard.id}
           ctx={ctx}
           card={openCard}
-          onClose={closeCard}
+          onClose={() => closeOverlay('card')}
           onOpenMatch={() => openMatch(openCard.match.matchId)}
-          onOpenPlayer={() => openPlayer(openCard.gamertag)}
+          onOpenPlayer={() => (route.player === openCard.gamertag ? closeOverlay('card') : swapCardForPlayer(openCard.gamertag))}
         />
       ) : null}
     </div>

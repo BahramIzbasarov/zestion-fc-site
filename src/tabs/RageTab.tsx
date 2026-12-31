@@ -1,9 +1,11 @@
-import type { CardContext } from '../components/CardViews'
+import { SKINS } from '../components/CardArt'
+import { PlayerChip, type CardContext } from '../components/CardViews'
 import { ChevronIcon } from '../components/icons'
 import { Ranking } from '../components/Ranking'
 import { EmptyState, Fact, Headline, Panel } from '../components/ui'
 import { loc } from '../i18n'
-import { formatDate, scoreText } from '../lib/format'
+import { formatDate, hashPick, scoreText } from '../lib/format'
+import { loreFor } from '../lib/lore'
 
 export function RageTab({
   ctx,
@@ -21,6 +23,12 @@ export function RageTab({
     .slice()
     .sort((a, b) => (b.left_first ?? 0) - (a.left_first ?? 0) || b.dnf_matches - a.dnf_matches)
 
+  const worst = (board[0]?.left_first ?? 0) > 0 ? board[0] : undefined
+  const about = (subject: string) => data.jokes.gags.filter((gag) => gag.subject === subject && gag.tags?.some((tag) => tag === 'left' || tag === 'ragequit'))
+  const jokes = worst ? about(loreFor(worst.gamertag).subject) : []
+  // A new quit brings a new line.
+  const joke = hashPick(jokes.length ? jokes : about('club'), String(rage.dnf_losses))
+
   return (
     <div className="space-y-3">
       <Headline value={rage.points_thrown_away} label={dict.rage.headline}>
@@ -32,6 +40,27 @@ export function RageTab({
 
       <div className="space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
         <div className="space-y-3">
+          {worst ? (
+            <button
+              type="button"
+              onClick={() => onOpenPlayer(worst.gamertag)}
+              className="press block w-full rounded-2xl bg-panel p-4 text-left"
+              style={{ backgroundImage: `radial-gradient(120% 90% at 0% 0%, ${SKINS.runaway.glow}40, transparent)` }}
+            >
+              <span className="flex items-center gap-4">
+                <PlayerChip ctx={ctx} gamertag={worst.gamertag} className="w-16" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-loss">{dict.awards.rage}</span>
+                  <span className="block text-2xl font-bold leading-tight">{loc(worst.name, lang)}</span>
+                  <span className="block text-sm text-mute">
+                    {dict.rage.leftFirst}: {worst.left_first}
+                  </span>
+                </span>
+              </span>
+              {joke ? <span className="mt-3 block text-[15px] leading-relaxed">{lang === 'ru' ? joke.text_ru : joke.text}</span> : null}
+            </button>
+          ) : null}
+
           <Panel>
             <div className="grid grid-cols-3 gap-3">
               <Fact label={dict.rage.ourQuitScore}>
@@ -84,7 +113,9 @@ export function RageTab({
                     : `${dict.rage.leftFirst}: ${match.first_leaver_names.map((name) => loc(name, lang)).join(', ')}`}
                   {match.first_leaver_minute != null ? `, ~${match.first_leaver_minute}'` : ''}
                 </p>
-                <ol className="mt-3 space-y-2.5">
+                <details className="-mb-3">
+                  <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-mute">{dict.rage.everyoneElse}</summary>
+                  <ol className="space-y-2.5 pb-3 pt-1">
                   {match.leave_order.map((row) => {
                     const skipped = match.not_played.includes(row.gamertag) || row.secondsPlayed === 0
                     return (
@@ -101,7 +132,8 @@ export function RageTab({
                       </li>
                     )
                   })}
-                </ol>
+                  </ol>
+                </details>
               </Panel>
             ))}
           </section>

@@ -19,7 +19,7 @@ export function Ranking({ ctx, rows, onOpenPlayer }: { ctx: CardContext; rows: R
             <span className="w-4 text-center text-sm tabular-nums text-mute">{index + 1}</span>
             <PlayerChip ctx={ctx} gamertag={row.gamertag} className="w-7" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[15px] font-semibold">{loc(row.name, ctx.lang)}</span>
+              <span className={`block truncate text-[15px] font-semibold ${row.gamertag === ctx.me ? 'text-gold' : ''}`}>{loc(row.name, ctx.lang)}</span>
               {row.note ? <span className="block text-xs text-mute">{row.note}</span> : null}
             </span>
             <span className="font-display text-2xl tabular-nums">{row.value}</span>
